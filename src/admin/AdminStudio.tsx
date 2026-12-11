@@ -149,7 +149,12 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
   const [manifest, setManifest] = useState<ManifestInfo | null>(null);
   const [backups, setBackups] = useState<BackupEntry[]>([]);
   const [busy, setBusy] = useState(false);
-  const [toast, setToast] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
+  const [toast, setToast] = useState<{
+    kind: 'ok' | 'err';
+    msg: string;
+    undoBackupFile?: string;
+  } | null>(null);
+  const toastTimerRef = useRef<number | undefined>(undefined);
 
   const [activeTab, setActiveTab] = useState<'canvas' | 'relations' | 'entities' | 'arcs' | 'io'>('canvas');
   const [studioArc, setStudioArc] = useState<string>('kuro');
@@ -267,9 +272,39 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
   const [importText, setImportText] = useState('');
   const [importFileName, setImportFileName] = useState('');
 
-  const showToast = useCallback((kind: 'ok' | 'err', msg: string) => {
-    setToast({ kind, msg });
-    window.setTimeout(() => setToast(null), 4200);
+  // Staged inline edits (Tab 1 inspector & Tab 2 spreadsheet) — published as a single atomic batch
+  const [stagedEntities, setStagedEntities] = useState<Record<string, EntityRecord>>({});
+  const [stagedRelations, setStagedRelations] = useState<Record<string, RelationRecord>>({});
+
+  const dismissToast = useCallback(() => {
+    if (toastTimerRef.current !== undefined) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = undefined;
+    }
+    setToast(null);
+  }, []);
+
+  const showToast = useCallback(
+    (kind: 'ok' | 'err', msg: string, undoBackupFile?: string) => {
+      if (toastTimerRef.current !== undefined) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      setToast({ kind, msg, undoBackupFile });
+      const durationMs = kind === 'err' ? 9000 : undoBackupFile ? 8500 : 4500;
+      toastTimerRef.current = window.setTimeout(() => {
+        toastTimerRef.current = undefined;
+        setToast(null);
+      }, durationMs);
+    },
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== undefined) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
   }, []);
 
   const refreshAdminState = useCallback(async () => {
@@ -280,14 +315,20 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       },
     });
     if (res.ok) {
-      const data = (await res.json()) as {
-        dataset: GraphDataset;
-        manifest: ManifestInfo;
-        backups: BackupEntry[];
-      };
-      setDataset(data.dataset);
-      setManifest(data.manifest);
-      setBackups(data.backups ?? []);
+      const text = await res.text();
+      if (!text) return;
+      try {
+        const data = JSON.parse(text) as {
+          dataset: GraphDataset;
+          manifest: ManifestInfo;
+          backups: BackupEntry[];
+        };
+        setDataset(data.dataset);
+        setManifest(data.manifest);
+        setBackups(data.backups ?? []);
+      } catch {
+        // Ignore malformed background refresh
+      }
     }
   }, [boot.nonce, boot.restUrl]);
 
@@ -301,12 +342,27 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
           ...(options?.headers ?? {}),
         },
       });
-      const json = await res.json();
+      const rawText = await res.text();
+      let json: Record<string, unknown> | null = null;
+      if (rawText) {
+        try {
+          json = JSON.parse(rawText) as Record<string, unknown>;
+        } catch {
+          json = null;
+        }
+      }
       if (!res.ok) {
         if (res.status === 409) {
           refreshAdminState().catch(() => {});
         }
-        throw new Error(json?.message || `HTTP ${res.status}`);
+        if (json?.code === 'rest_cookie_invalid_nonce') {
+          throw new Error('登录会话凭证 (Nonce) 已过期，请先复制未保存内容并刷新后台页面后重试。');
+        }
+        const serverMsg = typeof json?.message === 'string' ? json.message : '';
+        throw new Error(serverMsg || `HTTP ${res.status}`);
+      }
+      if (json === null) {
+        throw new Error('服务器返回了非 JSON 响应，请检查站点状态后重试。');
       }
       return json as T;
     },
@@ -338,7 +394,11 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       .finally(() => setBusy(false));
   }, [apiFetch, showToast]);
 
-  const submitPatch = async (payload: Record<string, unknown>, okMessage: string) => {
+  const submitPatch = async (
+    payload: Record<string, unknown>,
+    okMessage: string,
+    opts?: { enableUndo?: boolean }
+  ): Promise<boolean> => {
     setBusy(true);
     try {
       const baseVersion = manifest?.currentVersion ?? dataset?.version;
@@ -355,10 +415,18 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       });
       setDataset(res.dataset);
       setManifest(res.manifest);
-      setBackups(res.backups ?? []);
-      showToast('ok', `${okMessage}（已发布静态快照 v${res.manifest.currentVersion}）`);
+      const nextBackups = res.backups ?? [];
+      setBackups(nextBackups);
+      const undoFile = opts?.enableUndo ? nextBackups[0]?.file : undefined;
+      showToast(
+        'ok',
+        `${okMessage}（已发布静态快照 v${res.manifest.currentVersion}）`,
+        undoFile
+      );
+      return true;
     } catch (err: unknown) {
       showToast('err', `保存失败：${(err as Error).message}`);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -384,25 +452,156 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
     setWpSearchHits([]);
   };
 
-  const entityMap = useMemo(
+  const baseEntityMap = useMemo(
     () => new Map((dataset?.entities ?? []).map((e) => [e.id, e])),
     [dataset]
   );
 
-  const nationEntities = useMemo(
-    () => (dataset?.entities ?? []).filter((e) => e.entityType === 'nation'),
+  const baseRelationMap = useMemo(
+    () => new Map((dataset?.relations ?? []).map((r) => [r.id, r])),
     [dataset]
+  );
+
+  const effectiveEntities = useMemo(
+    () => (dataset?.entities ?? []).map((e) => stagedEntities[e.id] ?? e),
+    [dataset, stagedEntities]
+  );
+
+  const effectiveRelations = useMemo(
+    () => (dataset?.relations ?? []).map((r) => stagedRelations[r.id] ?? r),
+    [dataset, stagedRelations]
+  );
+
+  const stagedEntityCount = Object.keys(stagedEntities).length;
+  const stagedRelationCount = Object.keys(stagedRelations).length;
+  const stagedTotalCount = stagedEntityCount + stagedRelationCount;
+
+  useEffect(() => {
+    if (stagedTotalCount === 0 && !editingEntity) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [stagedTotalCount, editingEntity]);
+
+  const stageEntityPatch = useCallback(
+    (nextEnt: EntityRecord) => {
+      const base = baseEntityMap.get(nextEnt.id);
+      setStagedEntities((prev) => {
+        const copy = { ...prev };
+        if (base && JSON.stringify(base) === JSON.stringify(nextEnt)) {
+          delete copy[nextEnt.id];
+        } else {
+          copy[nextEnt.id] = nextEnt;
+        }
+        return copy;
+      });
+    },
+    [baseEntityMap]
+  );
+
+  const stageRelationPatch = useCallback(
+    (nextRel: RelationRecord) => {
+      const base = baseRelationMap.get(nextRel.id);
+      setStagedRelations((prev) => {
+        const copy = { ...prev };
+        if (base && JSON.stringify(base) === JSON.stringify(nextRel)) {
+          delete copy[nextRel.id];
+        } else {
+          copy[nextRel.id] = nextRel;
+        }
+        return copy;
+      });
+    },
+    [baseRelationMap]
+  );
+
+  const handleDiscardStagedEdits = () => {
+    if (stagedTotalCount === 0) return;
+    if (
+      stagedTotalCount > 1 &&
+      !window.confirm(`确认放弃已暂存的 ${stagedTotalCount} 项未保存修改吗？`)
+    ) {
+      return;
+    }
+    setStagedEntities({});
+    setStagedRelations({});
+    showToast('ok', '已放弃全部暂存修改');
+  };
+
+  const handleCommitStagedEdits = async () => {
+    if (stagedTotalCount === 0) return;
+    const entList = Object.values(stagedEntities);
+    const relList: RelationRecord[] = [];
+    for (const r of Object.values(stagedRelations)) {
+      const trimmedLabel = r.label.trim();
+      if (!trimmedLabel) {
+        showToast('err', `关系「${r.id}」的描述词不能为空，请填写或放弃修改后再保存`);
+        return;
+      }
+      const trimmedNote = r.note?.trim();
+      const normalized: RelationRecord = {
+        ...r,
+        label: trimmedLabel,
+      };
+      if (trimmedNote) {
+        normalized.note = trimmedNote;
+      } else {
+        delete normalized.note;
+      }
+      relList.push(normalized);
+    }
+
+    const ensure = relList.flatMap((rel) =>
+      rel.arcs.flatMap((arcId) => [
+        { entityId: rel.source, arcId },
+        { entityId: rel.target, arcId },
+      ])
+    );
+
+    const parts: string[] = [];
+    if (entList.length > 0) parts.push(`${entList.length} 个实体`);
+    if (relList.length > 0) parts.push(`${relList.length} 条关系`);
+    const summaryText = `批量保存修改（${parts.join('、')}）`;
+
+    const ok = await submitPatch(
+      {
+        action: 'batch_patch',
+        entities: entList,
+        relations: relList,
+        ensureEntityArcs: ensure,
+        summary: summaryText,
+      },
+      `已合并保存 ${parts.join('、')}`,
+      { enableUndo: true }
+    );
+    if (ok) {
+      setStagedEntities({});
+      setStagedRelations({});
+    }
+  };
+
+  const entityMap = useMemo(
+    () => new Map(effectiveEntities.map((e) => [e.id, e])),
+    [effectiveEntities]
+  );
+
+  const nationEntities = useMemo(
+    () => effectiveEntities.filter((e) => e.entityType === 'nation'),
+    [effectiveEntities]
   );
 
   const groupEntities = useMemo(
     () =>
-      (dataset?.entities ?? []).filter(
+      effectiveEntities.filter(
         (e) =>
           e.entityType === 'organization' ||
           e.entityType === 'family' ||
           e.entityType === 'school'
       ),
-    [dataset]
+    [effectiveEntities]
   );
 
   // Sync qaArcs & reset entPage when studioArc changes
@@ -417,14 +616,14 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
     if (!dataset) return { nodes: [], links: [], nodeMap: new Map() };
     const activeArcs =
       studioArc === 'all' ? dataset.arcs.map((a) => a.id) : [studioArc];
-    return resolveGraph(dataset.arcs, dataset.entities, dataset.relations, {
+    return resolveGraph(dataset.arcs, effectiveEntities, effectiveRelations, {
       selectedArcs: activeArcs,
       maxImportanceTier: studioTier,
       enabledEntityTypes: ALL_ENTITY_TYPES_SET,
       enabledCategories: ALL_CATEGORIES_SET,
       collapsedGroupIds: EMPTY_SET,
     });
-  }, [dataset, studioArc, studioTier]);
+  }, [dataset, effectiveEntities, effectiveRelations, studioArc, studioTier]);
 
   const { highlightedNodeIds, highlightedLinkIds } = useMemo(() => {
     const nSet = new Set<string>();
@@ -467,7 +666,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
     );
   };
 
-  const handleQuickAddSubmit = (e: React.FormEvent) => {
+  const handleQuickAddSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const sEnt = resolveEntityInput(qaSource);
     const tEnt = resolveEntityInput(qaTarget);
@@ -499,7 +698,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       { entityId: sEnt.id, arcId },
       { entityId: tEnt.id, arcId },
     ]);
-    submitPatch(
+    const ok = await submitPatch(
       {
         action: 'upsert_relation',
         relation: newRel,
@@ -508,9 +707,11 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       },
       `已新增关系：${sEnt.canonicalName} ──(${newRel.label})──► ${tEnt.canonicalName}`
     );
-    setQaLabel('');
-    setQaSupersedesId('');
-    setConnectFirstNodeId(null);
+    if (ok) {
+      setQaLabel('');
+      setQaSupersedesId('');
+      setConnectFirstNodeId(null);
+    }
   };
 
   const prepareEvolveRelation = (rel: RelationRecord) => {
@@ -588,21 +789,41 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       blob = new Blob([JSON.stringify(dataset, null, 2)], { type: 'application/json' });
       filename = `zemuria.v${manifest?.currentVersion ?? 1}.json`;
     } else {
+      const escapeCsvCell = (raw: string): string => {
+        const guarded = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+        return `"${guarded.replace(/"/g, '""')}"`;
+      };
       const rows = [
-        ['id', 'source', 'sourceName', 'target', 'targetName', 'category', 'label', 'direction', 'arcs', 'status', 'supersedesId'].join(','),
+        [
+          'id',
+          'source',
+          'sourceName',
+          'target',
+          'targetName',
+          'category',
+          'label',
+          'direction',
+          'arcs',
+          'status',
+          'supersedesId',
+          'weight',
+          'note',
+        ].join(','),
         ...dataset.relations.map((r) =>
           [
-            r.id,
-            r.source,
-            `"${(entityMap.get(r.source)?.canonicalName ?? '').replace(/"/g, '""')}"`,
-            r.target,
-            `"${(entityMap.get(r.target)?.canonicalName ?? '').replace(/"/g, '""')}"`,
-            r.category,
-            `"${r.label.replace(/"/g, '""')}"`,
-            r.direction,
-            `"${r.arcs.join('|')}"`,
-            r.status ?? 'published',
-            r.supersedesId ?? '',
+            escapeCsvCell(r.id),
+            escapeCsvCell(r.source),
+            escapeCsvCell(entityMap.get(r.source)?.canonicalName ?? ''),
+            escapeCsvCell(r.target),
+            escapeCsvCell(entityMap.get(r.target)?.canonicalName ?? ''),
+            escapeCsvCell(r.category),
+            escapeCsvCell(r.label),
+            escapeCsvCell(r.direction),
+            escapeCsvCell(r.arcs.join('|')),
+            escapeCsvCell(r.status ?? 'published'),
+            escapeCsvCell(r.supersedesId ?? ''),
+            String(r.weight ?? 3),
+            escapeCsvCell(r.note ?? ''),
           ].join(',')
         ),
       ];
@@ -658,6 +879,14 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       showToast('err', '请先选择文件或粘贴导入内容');
       return;
     }
+    if (
+      importMode === 'replace' &&
+      !window.confirm(
+        `确认以「全量替换 (replace)」模式导入 ${importFormat.toUpperCase()} 数据吗？\n当前线上 ${dataset?.entities.length ?? 0} 个实体与 ${dataset?.relations.length ?? 0} 条关系将被覆盖并立即发布（系统会自动生成历史备份）。`
+      )
+    ) {
+      return;
+    }
     setBusy(true);
     try {
       const baseVersion = manifest?.currentVersion ?? dataset?.version;
@@ -676,10 +905,14 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       });
       setDataset(res.dataset);
       setManifest(res.manifest);
-      setBackups(res.backups ?? []);
+      const nextBackups = res.backups ?? [];
+      setBackups(nextBackups);
+      setStagedEntities({});
+      setStagedRelations({});
       setImportText('');
       setImportFileName('');
-      showToast('ok', `导入成功！当前版本 v${res.manifest.currentVersion}`);
+      const undoFile = importMode === 'replace' ? nextBackups[0]?.file : undefined;
+      showToast('ok', `导入成功！当前版本 v${res.manifest.currentVersion}`, undoFile);
     } catch (err) {
       showToast('err', `导入失败：${(err as Error).message}`);
     } finally {
@@ -687,7 +920,16 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
     }
   };
 
-  const handleRestoreBackup = async (file: string) => {
+  const handleRestoreBackup = async (file: string, opts?: { skipConfirm?: boolean }) => {
+    const currentVer = manifest?.currentVersion ?? dataset?.version;
+    if (
+      !opts?.skipConfirm &&
+      !window.confirm(
+        `确认将当前线上图谱 (v${currentVer ?? '?'}) 回滚至历史备份「${file}」吗？\n回滚前系统会自动备份当前版本并校验并发版本号。`
+      )
+    ) {
+      return;
+    }
     setBusy(true);
     try {
       const res = await apiFetch<{
@@ -696,11 +938,16 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
         backups: BackupEntry[];
       }>('/admin/restore', {
         method: 'POST',
-        body: JSON.stringify({ backupFile: file }),
+        body: JSON.stringify({
+          backupFile: file,
+          ...(currentVer !== undefined ? { baseVersion: currentVer } : {}),
+        }),
       });
       setDataset(res.dataset);
       setManifest(res.manifest);
       setBackups(res.backups ?? []);
+      setStagedEntities({});
+      setStagedRelations({});
       showToast('ok', `已回滚至备份 ${file}，当前版本 v${res.manifest.currentVersion}`);
     } catch (err) {
       showToast('err', `回滚失败：${(err as Error).message}`);
@@ -709,15 +956,98 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
     }
   };
 
+  const confirmAndDeleteRelation = async (rel: {
+    id: string;
+    source: string;
+    target: string;
+    label: string;
+  }) => {
+    const sName = entityMap.get(rel.source)?.canonicalName ?? rel.source;
+    const tName = entityMap.get(rel.target)?.canonicalName ?? rel.target;
+    if (
+      !window.confirm(
+        `确认删除关系「${sName} ──(${rel.label})──► ${tName}」吗？\n删除后将立即发布新快照（可在提示栏一键撤销）。`
+      )
+    ) {
+      return;
+    }
+    const ok = await submitPatch(
+      {
+        action: 'delete_relation',
+        relationId: rel.id,
+        summary: `删除关系 ${sName} -> ${tName} (${rel.label})`,
+      },
+      `已删除关系「${sName} ──(${rel.label})──► ${tName}」`,
+      { enableUndo: true }
+    );
+    if (ok) {
+      setStagedRelations((prev) => {
+        if (!(rel.id in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[rel.id];
+        return copy;
+      });
+      if (selectedLink?.id === rel.id) {
+        setSelectedLink(null);
+      }
+    }
+  };
+
+  const confirmAndDeleteEntity = async (ent: EntityRecord) => {
+    const attachedCount = (dataset?.relations ?? []).filter(
+      (r) => r.source === ent.id || r.target === ent.id
+    ).length;
+    const cascadeNote =
+      attachedCount > 0
+        ? `该操作将同时级联删除关联的 ${attachedCount} 条关系，`
+        : '该实体当前无关联边，';
+    if (
+      !window.confirm(
+        `确认删除实体「${ent.canonicalName} (${ent.id})」吗？\n${cascadeNote}并立即发布上线（可在提示栏一键撤销）！`
+      )
+    ) {
+      return;
+    }
+    const ok = await submitPatch(
+      {
+        action: 'delete_entity',
+        entityId: ent.id,
+        summary: `删除实体 ${ent.canonicalName} (${ent.id})`,
+      },
+      `已删除实体「${ent.canonicalName}」${attachedCount > 0 ? `及 ${attachedCount} 条关联关系` : ''}`,
+      { enableUndo: true }
+    );
+    if (ok) {
+      setStagedEntities((prev) => {
+        if (!(ent.id in prev)) return prev;
+        const copy = { ...prev };
+        delete copy[ent.id];
+        return copy;
+      });
+      setStagedRelations((prev) => {
+        const copy = { ...prev };
+        for (const [rid, r] of Object.entries(copy)) {
+          if (r.source === ent.id || r.target === ent.id) {
+            delete copy[rid];
+          }
+        }
+        return copy;
+      });
+      if (selectedNodeId === ent.id) {
+        setSelectedNodeId(null);
+      }
+    }
+  };
+
   const pendingRelationCount = useMemo(() => {
     if (!dataset) return 0;
-    return dataset.relations.filter((r) => (r.status ?? 'published') !== 'published').length;
-  }, [dataset]);
+    return effectiveRelations.filter((r) => (r.status ?? 'published') !== 'published').length;
+  }, [dataset, effectiveRelations]);
 
   const filteredRelations = useMemo(() => {
     if (!dataset) return [];
     const q = relQuery.trim().toLowerCase();
-    return dataset.relations.filter((r) => {
+    return effectiveRelations.filter((r) => {
       if (relArcFilter !== 'all' && !r.arcs.includes(relArcFilter)) return false;
       if (relCatFilter !== 'all' && r.category !== relCatFilter) return false;
       const st = r.status ?? 'published';
@@ -727,12 +1057,12 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
       const tName = entityMap.get(r.target)?.canonicalName ?? r.target;
       return `${sName} ${tName} ${r.label} ${r.id}`.toLowerCase().includes(q);
     });
-  }, [dataset, relQuery, relArcFilter, relCatFilter, relStatusFilter, entityMap]);
+  }, [dataset, effectiveRelations, relQuery, relArcFilter, relCatFilter, relStatusFilter, entityMap]);
 
   const filteredEntities = useMemo(() => {
     if (!dataset) return [];
     const q = entQuery.trim().toLowerCase();
-    return dataset.entities.filter((e) => {
+    return effectiveEntities.filter((e) => {
       if (studioArc !== 'all' && !e.arcs.includes(studioArc)) return false;
       if (entTypeFilter !== 'all' && e.entityType !== entTypeFilter) return false;
       if (entTierFilter !== 'all' && (e.importance ?? 'supporting') !== entTierFilter) return false;
@@ -741,7 +1071,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
         .toLowerCase()
         .includes(q);
     });
-  }, [dataset, studioArc, entQuery, entTypeFilter, entTierFilter]);
+  }, [dataset, effectiveEntities, studioArc, entQuery, entTypeFilter, entTierFilter]);
 
   if (!dataset) {
     return <div className="kr-admin-loading">正在初始化轨迹关系图后台工作台…</div>;
@@ -749,10 +1079,10 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
 
   const activeCanvasEntity = selectedNodeId ? entityMap.get(selectedNodeId) ?? null : null;
   const activeCanvasEdges = selectedNodeId
-    ? dataset.relations.filter((r) => r.source === selectedNodeId || r.target === selectedNodeId)
+    ? effectiveRelations.filter((r) => r.source === selectedNodeId || r.target === selectedNodeId)
     : [];
   const activeCanvasRelation = selectedLink
-    ? dataset.relations.find((r) => r.id === selectedLink.id) ?? null
+    ? effectiveRelations.find((r) => r.id === selectedLink.id) ?? null
     : null;
 
   const totalRelPages = Math.max(1, Math.ceil(filteredRelations.length / REL_PAGE_SIZE));
@@ -777,7 +1107,37 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
 
   return (
     <div className="kr-studio-wrap">
-      {toast && <div className={`kr-toast ${toast.kind}`}>{toast.msg}</div>}
+      {toast && (
+        <div
+          className={`kr-toast ${toast.kind}`}
+          role={toast.kind === 'err' ? 'alert' : 'status'}
+          aria-live={toast.kind === 'err' ? 'assertive' : 'polite'}
+        >
+          <span>{toast.msg}</span>
+          {toast.undoBackupFile && (
+            <button
+              type="button"
+              className="kr-toast-btn"
+              disabled={busy}
+              onClick={() => {
+                const file = toast.undoBackupFile!;
+                dismissToast();
+                handleRestoreBackup(file, { skipConfirm: true });
+              }}
+            >
+              撤销
+            </button>
+          )}
+          <button
+            type="button"
+            className="kr-toast-close"
+            aria-label="关闭提示"
+            onClick={dismissToast}
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       {/* Top Header */}
       <div className="kr-studio-topbar">
@@ -834,6 +1194,43 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
           </button>
         </div>
       </div>
+
+      {/* Sticky Staged Edits Save / Discard Bar (coalesces inline edits into 1 version & 1 backup) */}
+      {stagedTotalCount > 0 && (
+        <div className="kr-staged-bar" role="region" aria-label="未保存修改提交栏">
+          <div className="kr-staged-info">
+            <span className="kr-staged-dot" />
+            <span>
+              已暂存 <strong>{stagedTotalCount}</strong> 项修改（
+              {[
+                stagedEntityCount > 0 ? `${stagedEntityCount} 个实体` : '',
+                stagedRelationCount > 0 ? `${stagedRelationCount} 条关系` : '',
+              ]
+                .filter(Boolean)
+                .join('、')}
+              ）— 确认后将合并生成单个新快照与备份
+            </span>
+          </div>
+          <div className="kr-row-btns">
+            <button
+              type="button"
+              className="kr-btn secondary small"
+              disabled={busy}
+              onClick={handleDiscardStagedEdits}
+            >
+              放弃修改
+            </button>
+            <button
+              type="button"
+              className="kr-btn primary small"
+              disabled={busy}
+              onClick={handleCommitStagedEdits}
+            >
+              💾 保存并发布 ({stagedTotalCount} 项)
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Always-Ready 3-Second Quick-Add & Evolve Bar */}
       <form className="kr-quickadd-bar" onSubmit={handleQuickAddSubmit}>
@@ -1088,7 +1485,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                 </div>
 
                 <div className="kr-field-block">
-                  <label>角色/实体重要度分级（一键切换）</label>
+                  <label>角色/实体重要度分级（暂存至批量保存栏）</label>
                   <div className="kr-tier-pills">
                     {(
                       [
@@ -1102,14 +1499,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                         type="button"
                         className={(activeCanvasEntity.importance ?? 'supporting') === val ? 'active' : ''}
                         onClick={() =>
-                          submitPatch(
-                            {
-                              action: 'upsert_entity',
-                              entity: { ...activeCanvasEntity, importance: val },
-                              summary: `修改 ${activeCanvasEntity.canonicalName} 重要度为 ${val}`,
-                            },
-                            `已更新「${activeCanvasEntity.canonicalName}」重要度`
-                          )
+                          stageEntityPatch({ ...activeCanvasEntity, importance: val })
                         }
                       >
                         {txt}
@@ -1119,7 +1509,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                 </div>
 
                 <div className="kr-field-block">
-                  <label>所属作品层（勾选即在该层登场）</label>
+                  <label>所属作品层（暂存至批量保存栏）</label>
                   <div className="kr-qa-arcs">
                     {dataset.arcs.map((a) => {
                       const on = activeCanvasEntity.arcs.includes(a.id);
@@ -1134,14 +1524,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                                 ? activeCanvasEntity.arcs.filter((x) => x !== a.id)
                                 : activeCanvasEntity.arcs
                               : [...activeCanvasEntity.arcs, a.id];
-                            submitPatch(
-                              {
-                                action: 'upsert_entity',
-                                entity: { ...activeCanvasEntity, arcs: nextArcs },
-                                summary: `修改 ${activeCanvasEntity.canonicalName} 作品层`,
-                              },
-                              `已更新「${activeCanvasEntity.canonicalName}」登场作品层`
-                            );
+                            stageEntityPatch({ ...activeCanvasEntity, arcs: nextArcs });
                           }}
                         >
                           {on ? '✓ ' : ''}
@@ -1173,16 +1556,8 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                             <button
                               type="button"
                               className="danger"
-                              onClick={() =>
-                                submitPatch(
-                                  {
-                                    action: 'delete_relation',
-                                    relationId: rel.id,
-                                    summary: `删除关系 ${rel.label}`,
-                                  },
-                                  `已删除关系 ${rel.label}`
-                                )
-                              }
+                              disabled={busy}
+                              onClick={() => confirmAndDeleteRelation(rel)}
                             >
                               删
                             </button>
@@ -1243,24 +1618,16 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
 
                 <div className="kr-form-stack" style={{ marginTop: 12 }}>
                   <label>
-                    关系描述词（失焦自动保存）
+                    关系描述词
                     <input
-                      key={`${activeCanvasRelation.id}-${activeCanvasRelation.label}`}
                       type="text"
-                      defaultValue={activeCanvasRelation.label}
-                      onBlur={(e) => {
-                        const next = e.target.value.trim();
-                        if (next && next !== activeCanvasRelation.label) {
-                          submitPatch(
-                            {
-                              action: 'upsert_relation',
-                              relation: { ...activeCanvasRelation, label: next },
-                              summary: `修改关系词为 ${next}`,
-                            },
-                            `已更新关系词为「${next}」`
-                          );
-                        }
-                      }}
+                      value={activeCanvasRelation.label}
+                      onChange={(e) =>
+                        stageRelationPatch({
+                          ...activeCanvasRelation,
+                          label: e.target.value,
+                        })
+                      }
                       className="kr-input"
                     />
                   </label>
@@ -1271,17 +1638,10 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                       <select
                         value={activeCanvasRelation.category}
                         onChange={(e) =>
-                          submitPatch(
-                            {
-                              action: 'upsert_relation',
-                              relation: {
-                                ...activeCanvasRelation,
-                                category: e.target.value as RelationCategory,
-                              },
-                              summary: `修改关系分类 ${activeCanvasRelation.id}`,
-                            },
-                            '已更新关系分类'
-                          )
+                          stageRelationPatch({
+                            ...activeCanvasRelation,
+                            category: e.target.value as RelationCategory,
+                          })
                         }
                         className="kr-select compact"
                       >
@@ -1298,17 +1658,10 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                       <select
                         value={activeCanvasRelation.direction}
                         onChange={(e) =>
-                          submitPatch(
-                            {
-                              action: 'upsert_relation',
-                              relation: {
-                                ...activeCanvasRelation,
-                                direction: e.target.value as 'directed' | 'bidirectional',
-                              },
-                              summary: `切换关系方向 ${activeCanvasRelation.id}`,
-                            },
-                            '已更新关系方向'
-                          )
+                          stageRelationPatch({
+                            ...activeCanvasRelation,
+                            direction: e.target.value as 'directed' | 'bidirectional',
+                          })
                         }
                         className="kr-select compact"
                       >
@@ -1323,17 +1676,10 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                     <select
                       value={activeCanvasRelation.status ?? 'published'}
                       onChange={(e) =>
-                        submitPatch(
-                          {
-                            action: 'upsert_relation',
-                            relation: {
-                              ...activeCanvasRelation,
-                              status: e.target.value as RelationStatus,
-                            },
-                            summary: `修改关系状态 ${activeCanvasRelation.id}`,
-                          },
-                          '已更新关系发布状态'
-                        )
+                        stageRelationPatch({
+                          ...activeCanvasRelation,
+                          status: e.target.value as RelationStatus,
+                        })
                       }
                       className="kr-select compact"
                     >
@@ -1361,14 +1707,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                                   ? activeCanvasRelation.arcs.filter((x) => x !== a.id)
                                   : activeCanvasRelation.arcs
                                 : [...activeCanvasRelation.arcs, a.id];
-                              submitPatch(
-                                {
-                                  action: 'upsert_relation',
-                                  relation: { ...activeCanvasRelation, arcs: nextArcs },
-                                  summary: `修改关系作品层 ${activeCanvasRelation.id}`,
-                                },
-                                '已更新关系所属作品层'
-                              );
+                              stageRelationPatch({ ...activeCanvasRelation, arcs: nextArcs });
                             }}
                           >
                             {on ? '✓ ' : ''}
@@ -1380,26 +1719,19 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                   </div>
 
                   <label>
-                    补充考据备注（失焦保存）
+                    补充考据备注
                     <textarea
-                      key={`${activeCanvasRelation.id}-${activeCanvasRelation.note ?? ''}`}
                       rows={2}
-                      defaultValue={activeCanvasRelation.note ?? ''}
-                      onBlur={(e) => {
-                        const nextNote = e.target.value.trim();
-                        if (nextNote !== (activeCanvasRelation.note ?? '')) {
-                          submitPatch(
-                            {
-                              action: 'upsert_relation',
-                              relation: {
-                                ...activeCanvasRelation,
-                                ...(nextNote ? { note: nextNote } : { note: undefined }),
-                              },
-                              summary: `修改关系备注 ${activeCanvasRelation.id}`,
-                            },
-                            '已更新补充考据备注'
-                          );
+                      value={activeCanvasRelation.note ?? ''}
+                      onChange={(e) => {
+                        const rawNote = e.target.value;
+                        const nextRel: RelationRecord = { ...activeCanvasRelation };
+                        if (rawNote) {
+                          nextRel.note = rawNote;
+                        } else {
+                          delete nextRel.note;
                         }
+                        stageRelationPatch(nextRel);
                       }}
                       className="kr-textarea"
                     />
@@ -1416,19 +1748,8 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                     <button
                       type="button"
                       className="kr-btn danger small"
-                      onClick={() => {
-                        const relId = activeCanvasRelation.id;
-                        const relLbl = activeCanvasRelation.label;
-                        setSelectedLink(null);
-                        submitPatch(
-                          {
-                            action: 'delete_relation',
-                            relationId: relId,
-                            summary: `删除关系 ${relLbl}`,
-                          },
-                          `已删除关系「${relLbl}」`
-                        );
-                      }}
+                      disabled={busy}
+                      onClick={() => confirmAndDeleteRelation(activeCanvasRelation)}
                     >
                       删除此关系
                     </button>
@@ -1511,7 +1832,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                 <th>方向</th>
                 <th>目标实体</th>
                 <th>性质大类</th>
-                <th>关系描述词（失焦自动保存）</th>
+                <th>关系描述词</th>
                 <th>状态</th>
                 <th>生效作品层</th>
                 <th>操作</th>
@@ -1523,28 +1844,23 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                 .map((r) => {
                   const sEnt = entityMap.get(r.source);
                   const tEnt = entityMap.get(r.target);
+                  const isRowStaged = Boolean(stagedRelations[r.id]);
                   return (
-                    <tr key={r.id}>
+                    <tr key={r.id} className={isRowStaged ? 'kr-row-staged' : undefined}>
                       <td>
                         <strong>{sEnt?.canonicalName ?? r.source}</strong>
+                        {isRowStaged && <span className="kr-staged-tag">未保存</span>}
                       </td>
                       <td>
                         <button
                           type="button"
                           className="kr-link-btn"
                           onClick={() =>
-                            submitPatch(
-                              {
-                                action: 'upsert_relation',
-                                relation: {
-                                  ...r,
-                                  direction:
-                                    r.direction === 'bidirectional' ? 'directed' : 'bidirectional',
-                                },
-                                summary: `切换关系方向 ${r.id}`,
-                              },
-                              '已切换关系方向'
-                            )
+                            stageRelationPatch({
+                              ...r,
+                              direction:
+                                r.direction === 'bidirectional' ? 'directed' : 'bidirectional',
+                            })
                           }
                         >
                           {r.direction === 'bidirectional' ? '⟷ 双向' : '⟶ 单向'}
@@ -1557,14 +1873,10 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                         <select
                           value={r.category in RELATION_CATEGORY_META ? r.category : 'ally'}
                           onChange={(e) =>
-                            submitPatch(
-                              {
-                                action: 'upsert_relation',
-                                relation: { ...r, category: e.target.value as RelationCategory },
-                                summary: `修改关系分类 ${r.id}`,
-                              },
-                              '已修改关系分类'
-                            )
+                            stageRelationPatch({
+                              ...r,
+                              category: e.target.value as RelationCategory,
+                            })
                           }
                           className="kr-select compact"
                         >
@@ -1577,22 +1889,14 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                       </td>
                       <td>
                         <input
-                          key={`${r.id}-${r.label}`}
                           type="text"
-                          defaultValue={r.label}
-                          onBlur={(e) => {
-                            const next = e.target.value.trim();
-                            if (next && next !== r.label) {
-                              submitPatch(
-                                {
-                                  action: 'upsert_relation',
-                                  relation: { ...r, label: next },
-                                  summary: `修改关系词为 ${next}`,
-                                },
-                                `已将关系词更新为「${next}」`
-                              );
-                            }
-                          }}
+                          value={r.label}
+                          onChange={(e) =>
+                            stageRelationPatch({
+                              ...r,
+                              label: e.target.value,
+                            })
+                          }
                           className="kr-input compact"
                         />
                       </td>
@@ -1600,14 +1904,10 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                         <select
                           value={r.status ?? 'published'}
                           onChange={(e) =>
-                            submitPatch(
-                              {
-                                action: 'upsert_relation',
-                                relation: { ...r, status: e.target.value as RelationStatus },
-                                summary: `修改关系状态 ${r.id} -> ${e.target.value}`,
-                              },
-                              '已更新关系状态'
-                            )
+                            stageRelationPatch({
+                              ...r,
+                              status: e.target.value as RelationStatus,
+                            })
                           }
                           className="kr-select compact"
                         >
@@ -1631,14 +1931,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                                       ? r.arcs.filter((x) => x !== a.id)
                                       : r.arcs
                                     : [...r.arcs, a.id];
-                                  submitPatch(
-                                    {
-                                      action: 'upsert_relation',
-                                      relation: { ...r, arcs: nextArcs },
-                                      summary: `修改关系作品层 ${r.id}`,
-                                    },
-                                    '已更新关系所属作品层'
-                                  );
+                                  stageRelationPatch({ ...r, arcs: nextArcs });
                                 }}
                               >
                                 {a.shortName}
@@ -1659,16 +1952,8 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                           <button
                             type="button"
                             className="kr-btn danger small"
-                            onClick={() =>
-                              submitPatch(
-                                {
-                                  action: 'delete_relation',
-                                  relationId: r.id,
-                                  summary: `删除关系 ${r.id}`,
-                                },
-                                `已删除关系 ${r.id}`
-                              )
-                            }
+                            disabled={busy}
+                            onClick={() => confirmAndDeleteRelation(r)}
                           >
                             删除
                           </button>
@@ -1845,16 +2130,8 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                           <button
                             type="button"
                             className="kr-btn danger small"
-                            onClick={() =>
-                              submitPatch(
-                                {
-                                  action: 'delete_entity',
-                                  entityId: ent.id,
-                                  summary: `删除实体 ${ent.canonicalName}`,
-                                },
-                                `已删除实体 ${ent.canonicalName}`
-                              )
-                            }
+                            disabled={busy}
+                            onClick={() => confirmAndDeleteEntity(ent)}
                           >
                             删
                           </button>
@@ -2326,7 +2603,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                     type="button"
                     className="kr-btn primary"
                     disabled={busy || !editingEntity.id.trim() || !editingEntity.canonicalName.trim()}
-                    onClick={() => {
+                    onClick={async () => {
                       if (isNewEntity && entityMap.has(editingEntity.id.trim())) {
                         showToast('err', `实体 ID「${editingEntity.id.trim()}」已存在，请更换新的唯一 ID`);
                         return;
@@ -2336,7 +2613,7 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                         aliasesDraft,
                         dataset.arcs[dataset.arcs.length - 1]?.id || 'kuro'
                       );
-                      submitPatch(
+                      const ok = await submitPatch(
                         {
                           action: 'upsert_entity',
                           entity: cleanEntity,
@@ -2344,8 +2621,16 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                         },
                         `已保存实体「${cleanEntity.canonicalName}」`
                       );
-                      setEditingEntity(null);
-                      setIsNewEntity(false);
+                      if (ok) {
+                        setStagedEntities((prev) => {
+                          if (!(cleanEntity.id in prev)) return prev;
+                          const copy = { ...prev };
+                          delete copy[cleanEntity.id];
+                          return copy;
+                        });
+                        setEditingEntity(null);
+                        setIsNewEntity(false);
+                      }
                     }}
                   >
                     保存实体更改
@@ -2409,19 +2694,22 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                         type="button"
                         className="kr-btn danger small"
                         disabled={busy || dataset.arcs.length <= 1}
-                        onClick={() => {
+                        onClick={async () => {
                           if (!window.confirm(`确认删除作品层「${a.name} (${a.id})」吗？`)) return;
-                          if (studioArc === a.id) setStudioArc('all');
-                          if (editingArcId === a.id) resetArcForm();
-                          submitPatch(
+                          const ok = await submitPatch(
                             {
                               action: 'delete_arc',
                               arcId: a.id,
                               id: a.id,
                               summary: `删除作品层 ${a.name} (${a.id})`,
                             },
-                            `已删除作品层「${a.name}」`
+                            `已删除作品层「${a.name}」`,
+                            { enableUndo: true }
                           );
+                          if (ok) {
+                            if (studioArc === a.id) setStudioArc('all');
+                            if (editingArcId === a.id) resetArcForm();
+                          }
                         }}
                       >
                         删除
@@ -2435,20 +2723,25 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
 
           <form
             className="kr-new-arc-form"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              const cleanId = (editingArcId ?? newArcId).trim().toLowerCase();
+              const cleanId = editingArcId ? editingArcId.trim() : newArcId.trim().toLowerCase();
               if (!cleanId || !newArcName.trim()) return;
               const maxOrder = Math.max(0, ...dataset.arcs.map((a) => a.order));
+              const parsedOrder = Number(newArcOrder);
               const arc: ArcDefinition = {
                 id: cleanId,
                 name: newArcName.trim(),
                 shortName: newArcShort.trim() || newArcName.trim().slice(0, 2),
                 subtitle: newArcSub.trim() || '新增作品篇章',
-                order: editingArcId ? Number(newArcOrder) || 10 : maxOrder + 10,
+                order: editingArcId
+                  ? Number.isFinite(parsedOrder)
+                    ? parsedOrder
+                    : 10
+                  : maxOrder + 10,
                 accent: /^#[0-9a-fA-F]{6}$/.test(newArcAccent) ? newArcAccent : '#a78bfa',
               };
-              submitPatch(
+              const ok = await submitPatch(
                 {
                   action: 'upsert_arc',
                   arc,
@@ -2456,7 +2749,9 @@ export const AdminStudio: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => 
                 },
                 `已${editingArcId ? '更新' : '新增'}作品层「${arc.name}」`
               );
-              resetArcForm();
+              if (ok) {
+                resetArcForm();
+              }
             }}
           >
             <h4>

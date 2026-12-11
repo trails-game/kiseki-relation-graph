@@ -34,14 +34,29 @@ export const CptMetaBox: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => {
         'X-WP-Nonce': boot.nonce,
       },
     });
-    const json = await res.json();
+    const rawText = await res.text();
+    let json: Record<string, unknown> | null = null;
+    if (rawText) {
+      try {
+        json = JSON.parse(rawText) as Record<string, unknown>;
+      } catch {
+        json = null;
+      }
+    }
     if (!res.ok) {
       if (res.status === 409) {
         apiFetch<{ dataset: GraphDataset }>('/admin/state')
           .then((fresh) => setDataset(fresh.dataset))
           .catch(() => {});
       }
-      throw new Error(json?.message || `HTTP ${res.status}`);
+      if (json?.code === 'rest_cookie_invalid_nonce') {
+        throw new Error('登录凭证已过期，请刷新文章编辑页后重试。');
+      }
+      const serverMsg = typeof json?.message === 'string' ? json.message : '';
+      throw new Error(serverMsg || `HTTP ${res.status}`);
+    }
+    if (json === null) {
+      throw new Error('服务器返回了非 JSON 响应。');
     }
     return json as T;
   };
@@ -62,7 +77,9 @@ export const CptMetaBox: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => {
     return (
       dataset.entities.find((e) => e.wpPostId === ctx.postId) ||
       (ctx.postTitle.trim()
-        ? dataset.entities.find((e) => e.canonicalName === ctx.postTitle.trim())
+        ? dataset.entities.find(
+            (e) => !e.wpPostId && e.canonicalName === ctx.postTitle.trim()
+          )
         : undefined)
     );
   }, [dataset, ctx]);
@@ -172,6 +189,9 @@ export const CptMetaBox: React.FC<{ boot: WpAdminBootConfig }> = ({ boot }) => {
   };
 
   const handleDeleteEdge = async (relId: string, relLabel: string) => {
+    if (!window.confirm(`确认删除关系「${relLabel}」吗？`)) {
+      return;
+    }
     setBusy(true);
     try {
       const res = await apiFetch<{ dataset: GraphDataset }>('/admin/patch', {

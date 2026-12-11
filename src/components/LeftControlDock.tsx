@@ -63,6 +63,7 @@ export const LeftControlDock: React.FC<LeftControlDockProps> = ({
   const [pathStart, setPathStart] = useState('van-arkride');
   const [pathEnd, setPathEnd] = useState('gerard-dantes');
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const dockRootRef = useRef<HTMLElement | null>(null);
   const pendingFocusSearchRef = useRef(false);
 
   const totalEntityTypes = Object.keys(ENTITY_TYPE_META).length;
@@ -116,6 +117,7 @@ export const LeftControlDock: React.FC<LeftControlDockProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
       const activeEl = document.activeElement;
       const tag = activeEl?.tagName;
       const isEditable =
@@ -123,17 +125,25 @@ export const LeftControlDock: React.FC<LeftControlDockProps> = ({
         tag === 'SELECT' ||
         tag === 'TEXTAREA' ||
         (activeEl instanceof HTMLElement && activeEl.isContentEditable);
-      if (e.key === '/' && !isEditable) {
-        e.preventDefault();
-        if (!dockOpen) {
-          pendingFocusSearchRef.current = true;
-          setDockOpen(true);
-          requestAnimationFrame(() => {
-            inputRef.current?.focus();
-          });
-        } else {
+      if (isEditable) return;
+
+      const shell = dockRootRef.current?.closest('.xipha-app-shell');
+      const allShells = document.querySelectorAll('.xipha-app-shell');
+      if (allShells.length > 1 && shell) {
+        const focusInside = activeEl ? shell.contains(activeEl) : false;
+        const hovered = shell.matches(':hover');
+        if (!focusInside && !hovered) return;
+      }
+
+      e.preventDefault();
+      if (!dockOpen) {
+        pendingFocusSearchRef.current = true;
+        setDockOpen(true);
+        requestAnimationFrame(() => {
           inputRef.current?.focus();
-        }
+        });
+      } else {
+        inputRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -214,6 +224,9 @@ export const LeftControlDock: React.FC<LeftControlDockProps> = ({
   if (!dockOpen) {
     return (
       <button
+        ref={(el) => {
+          dockRootRef.current = el;
+        }}
         type="button"
         className={`left-dock-launcher${hasActiveFilters ? ' has-active-filters' : ''}`}
         data-active-filters={hasActiveFilters ? 'true' : 'false'}
@@ -240,7 +253,12 @@ export const LeftControlDock: React.FC<LeftControlDockProps> = ({
   }
 
   return (
-    <aside className="left-control-dock">
+    <aside
+      ref={(el) => {
+        dockRootRef.current = el;
+      }}
+      className="left-control-dock"
+    >
       {/* Omnibox Search + Full Panel Minimize Toggle */}
       <div className="dock-top-row">
         <div className="search-box-wrap">
@@ -315,7 +333,19 @@ export const LeftControlDock: React.FC<LeftControlDockProps> = ({
         </div>
       )}
 
-      <div className="dock-header-toggle" onClick={() => setCollapsed((v) => !v)}>
+      <div
+        className="dock-header-toggle"
+        role="button"
+        tabIndex={0}
+        aria-expanded={!collapsed}
+        onClick={() => setCollapsed((v) => !v)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setCollapsed((v) => !v);
+          }
+        }}
+      >
         <span className="dock-section-title">
           <Filter size={13} /> 筛选与关系寻径
         </span>

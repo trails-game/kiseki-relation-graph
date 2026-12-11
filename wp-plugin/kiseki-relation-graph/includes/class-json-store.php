@@ -23,8 +23,9 @@ class Kiseki_Relation_Json_Store {
 	private const VALID_ENTITY_TYPES = array( 'nation', 'organization', 'family', 'school', 'character' );
 	private const VALID_CATEGORIES   = array( 'membership', 'hierarchy', 'family', 'school', 'ally', 'romance', 'hostile' );
 
-	private bool $lock_held = false;
-	private bool $seeding   = false;
+	private bool $lock_held      = false;
+	private bool $seeding        = false;
+	private bool $seed_attempted = false;
 
 	public function get_paths(): array {
 		$uploads  = wp_upload_dir();
@@ -64,14 +65,26 @@ class Kiseki_Relation_Json_Store {
 			wp_mkdir_p( $paths['backups_dir'] );
 		}
 
-		// Protect backups directory from directory listing
+		// Protect uploads & backups directories from directory listing and direct backup downloads
+		$root_index = $paths['dir'] . '/index.php';
+		if ( ! file_exists( $root_index ) ) {
+			@file_put_contents( $root_index, "<?php // Silence is golden.\n" );
+		}
 		$index_guard = $paths['backups_dir'] . '/index.php';
 		if ( ! file_exists( $index_guard ) ) {
 			@file_put_contents( $index_guard, "<?php // Silence is golden.\n" );
 		}
+		$htaccess_guard = $paths['backups_dir'] . '/.htaccess';
+		if ( ! file_exists( $htaccess_guard ) ) {
+			@file_put_contents(
+				$htaccess_guard,
+				"<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n"
+			);
+		}
 
-		if ( ! file_exists( $paths['latest_file'] ) && file_exists( $paths['seed_file'] ) ) {
-			$this->seeding = true;
+		if ( ! $this->seed_attempted && ! file_exists( $paths['latest_file'] ) && file_exists( $paths['seed_file'] ) ) {
+			$this->seeding        = true;
+			$this->seed_attempted = true;
 			try {
 				if ( $this->lock_held ) {
 					$this->seed_from_bundle_unlocked( $paths );
@@ -95,6 +108,7 @@ class Kiseki_Relation_Json_Store {
 						fclose( $lock_fp );
 					}
 				}
+				return $this->get_manifest();
 			} finally {
 				$this->seeding = false;
 			}
@@ -107,7 +121,7 @@ class Kiseki_Relation_Json_Store {
 		$raw     = file_get_contents( $paths['seed_file'] );
 		$decoded = json_decode( (string) $raw, true );
 		if ( ! is_array( $decoded ) ) {
-			return;
+			throw new RuntimeException( '内置关系图谱种子文件 (zemuria.seed.json) JSON 解析失败。' );
 		}
 		$ver                   = isset( $decoded['version'] ) ? max( 1, (int) $decoded['version'] ) : 1;
 		$now_iso               = gmdate( 'Y-m-d\TH:i:s\Z' );
@@ -124,7 +138,6 @@ class Kiseki_Relation_Json_Store {
 			'currentVersion' => $ver,
 			'updatedAt'      => $now_iso,
 			'updatedBy'      => 'seed-bootstrap',
-			'userId'         => 0,
 			'displayName'    => 'seed-bootstrap',
 			'summary'        => 'Initial seed bootstrap',
 			'timestamp'      => $now_iso,
@@ -162,7 +175,7 @@ class Kiseki_Relation_Json_Store {
 			}
 		}
 
-		if ( ! $this->seeding && ! file_exists( $paths['latest_file'] ) && file_exists( $paths['seed_file'] ) ) {
+		if ( ! $this->seeding && ! $this->seed_attempted && ! file_exists( $paths['latest_file'] ) && file_exists( $paths['seed_file'] ) ) {
 			return $this->ensure_initialized();
 		}
 
@@ -182,17 +195,11 @@ class Kiseki_Relation_Json_Store {
 
 	private function read_dataset_unlocked( array $paths ): array {
 		$file = file_exists( $paths['latest_file'] ) ? $paths['latest_file'] : $paths['seed_file'];
-		$data = json_decode( (string) file_get_contents( $file ), true );
+		$raw  = @file_get_contents( $file );
+		$data = is_string( $raw ) ? json_decode( $raw, true ) : null;
 		if ( ! is_array( $data ) ) {
-			return array(
-				'schemaVersion' => 1,
-				'version'       => 1,
-				'updatedAt'     => gmdate( 'Y-m-d\TH:i:s\Z' ),
-				'updatedBy'     => 'seed',
-				'arcs'          => array(),
-				'entities'      => array(),
-				'relations'     => array(),
-			);
+			error_log( '[kiseki-relation-graph] Failed to decode dataset JSON: ' . $file );
+			throw new RuntimeException( '读取图谱存储文件失败，JSON 内容损坏或不可读。' );
 		}
 		unset( $data['backupMeta'] );
 		return $data;
@@ -265,14 +272,14 @@ class Kiseki_Relation_Json_Store {
 	 * @param array|string $actor            Actor metadata array {userId, displayName} or display name string.
 	 * @param int|null     $base_version     Optional optimistic-locking version expected by caller.
 	 * @param string       $summary          Optional human-readable audit summary.
-	 * @param int[]        $touched_post_ids Optional WP post IDs whose permalinks should be cache-flushed.
+	 * @param int[]|Closure $touched_post_ids Optional WP post IDs (or post-mutation callback returning IDs) whose permalinks should be cache-flushed.
 	 */
 	public function mutate_and_publish(
 		callable $mutator,
 		array|string $actor = 'Editor',
 		?int $base_version = null,
 		string $summary = '',
-		array $touched_post_ids = array()
+		array|Closure $touched_post_ids = array()
 	): array {
 		$this->ensure_initialized();
 
@@ -369,7 +376,6 @@ class Kiseki_Relation_Json_Store {
 				'currentVersion' => $new_ver,
 				'updatedAt'      => $now_iso,
 				'updatedBy'      => $actor_name,
-				'userId'         => $actor_id,
 				'displayName'    => $actor_name,
 				'summary'        => $clean_summary,
 				'timestamp'      => $now_iso,
@@ -378,7 +384,10 @@ class Kiseki_Relation_Json_Store {
 			$this->atomic_write_json( $paths['manifest_file'], $manifest, true );
 			update_option( self::OPTION_MANIFEST, $manifest, true );
 
-			$this->flush_caches( $touched_post_ids );
+			$resolved_post_ids = $touched_post_ids instanceof Closure
+				? $touched_post_ids()
+				: $touched_post_ids;
+			$this->flush_caches( is_array( $resolved_post_ids ) ? $resolved_post_ids : array() );
 
 			$manifest['fileUrl'] = $this->format_public_url( $paths['url'] . '/' . $snap_name );
 			return array(
@@ -437,22 +446,92 @@ class Kiseki_Relation_Json_Store {
 			throw new InvalidArgumentException( '图谱数据缺少 relations 数组。' );
 		}
 
+		$arc_ids = array();
 		foreach ( $data['arcs'] as $arc ) {
 			if ( ! is_array( $arc ) || empty( $arc['id'] ) || empty( $arc['name'] ) ) {
 				throw new InvalidArgumentException( '作品层 (arcs) 存在缺少 id 或 name 的无效项。' );
 			}
+			$aid = (string) $arc['id'];
+			if ( isset( $arc_ids[ $aid ] ) ) {
+				throw new InvalidArgumentException( '作品层存在重复的 ID：' . $aid );
+			}
+			$arc_ids[ $aid ] = true;
 		}
 
+		$entity_types_by_id = array();
+		$seen_wp_post_ids   = array();
 		foreach ( $data['entities'] as $ent ) {
 			if ( ! is_array( $ent ) || empty( $ent['id'] ) || empty( $ent['canonicalName'] ) ) {
 				throw new InvalidArgumentException( '实体列表存在缺少 id 或 canonicalName 的无效项。' );
 			}
+			$eid = (string) $ent['id'];
+			if ( isset( $entity_types_by_id[ $eid ] ) ) {
+				throw new InvalidArgumentException( '实体列表存在重复的 ID：' . $eid );
+			}
 			$etype = (string) ( $ent['entityType'] ?? '' );
 			if ( ! in_array( $etype, self::VALID_ENTITY_TYPES, true ) ) {
-				throw new InvalidArgumentException( '实体存在非法的 entityType：' . $etype );
+				throw new InvalidArgumentException( sprintf( '实体「%s」存在非法的 entityType：%s', $eid, $etype ) );
+			}
+			$earcs = $ent['arcs'] ?? null;
+			if ( ! is_array( $earcs ) || empty( $earcs ) ) {
+				throw new InvalidArgumentException( sprintf( '实体「%s」必须归属于至少一个作品层 (arcs)。', $eid ) );
+			}
+			foreach ( $earcs as $ea ) {
+				$ea_id = (string) $ea;
+				if ( ! isset( $arc_ids[ $ea_id ] ) ) {
+					throw new InvalidArgumentException( sprintf( '实体「%s」引用了不存在的作品层 ID：%s', $eid, $ea_id ) );
+				}
+			}
+			if ( isset( $ent['wpPostId'] ) && null !== $ent['wpPostId'] && '' !== $ent['wpPostId'] ) {
+				$pid = (int) $ent['wpPostId'];
+				if ( $pid > 0 ) {
+					if ( isset( $seen_wp_post_ids[ $pid ] ) ) {
+						throw new InvalidArgumentException(
+							sprintf( 'WordPress 词条 #%d 同时绑定了多个实体（%s 与 %s）。', $pid, $seen_wp_post_ids[ $pid ], $eid )
+						);
+					}
+					$seen_wp_post_ids[ $pid ] = $eid;
+				}
+			}
+			$entity_types_by_id[ $eid ] = $etype;
+		}
+
+		foreach ( $data['entities'] as $ent ) {
+			$eid = (string) $ent['id'];
+			if ( ! empty( $ent['nationId'] ) ) {
+				$nid = (string) $ent['nationId'];
+				if ( ! isset( $entity_types_by_id[ $nid ] ) ) {
+					throw new InvalidArgumentException( sprintf( '实体「%s」的 nationId 引用了不存在的实体：%s', $eid, $nid ) );
+				}
+				if ( 'nation' !== $entity_types_by_id[ $nid ] ) {
+					throw new InvalidArgumentException( sprintf( '实体「%s」的 nationId「%s」不是国家类型 (nation)。', $eid, $nid ) );
+				}
+			}
+			if ( ! empty( $ent['defaultGroupId'] ) ) {
+				$gid = (string) $ent['defaultGroupId'];
+				if ( ! isset( $entity_types_by_id[ $gid ] ) ) {
+					throw new InvalidArgumentException( sprintf( '实体「%s」的 defaultGroupId 引用了不存在的实体：%s', $eid, $gid ) );
+				}
+			}
+			if ( ! empty( $ent['arcOverrides'] ) && is_array( $ent['arcOverrides'] ) ) {
+				foreach ( $ent['arcOverrides'] as $ak => $ov ) {
+					$ak_str = (string) $ak;
+					if ( ! isset( $arc_ids[ $ak_str ] ) ) {
+						throw new InvalidArgumentException( sprintf( '实体「%s」的 arcOverrides 引用了不存在的作品层：%s', $eid, $ak_str ) );
+					}
+					if ( is_array( $ov ) && ! empty( $ov['primaryGroupId'] ) ) {
+						$ogid = (string) $ov['primaryGroupId'];
+						if ( ! isset( $entity_types_by_id[ $ogid ] ) ) {
+							throw new InvalidArgumentException(
+								sprintf( '实体「%s」在作品层「%s」的 primaryGroupId 引用了不存在的实体：%s', $eid, $ak_str, $ogid )
+							);
+						}
+					}
+				}
 			}
 		}
 
+		$rel_by_id = array();
 		foreach ( $data['relations'] as $rel ) {
 			if (
 				! is_array( $rel )
@@ -464,9 +543,63 @@ class Kiseki_Relation_Json_Store {
 			) {
 				throw new InvalidArgumentException( '关系列表存在缺少必填字段 (id/source/target/label) 的无效项。' );
 			}
+			$rid = (string) $rel['id'];
+			if ( isset( $rel_by_id[ $rid ] ) ) {
+				throw new InvalidArgumentException( '关系列表存在重复的 ID：' . $rid );
+			}
+			$src = (string) $rel['source'];
+			$tgt = (string) $rel['target'];
+			if ( $src === $tgt ) {
+				throw new InvalidArgumentException( sprintf( '关系「%s」不能连接同一实体自身 (%s)。', $rid, $src ) );
+			}
+			if ( ! isset( $entity_types_by_id[ $src ] ) ) {
+				throw new InvalidArgumentException( sprintf( '关系「%s」的源实体不存在：%s', $rid, $src ) );
+			}
+			if ( ! isset( $entity_types_by_id[ $tgt ] ) ) {
+				throw new InvalidArgumentException( sprintf( '关系「%s」的目标实体不存在：%s', $rid, $tgt ) );
+			}
 			$cat = (string) ( $rel['category'] ?? '' );
 			if ( ! in_array( $cat, self::VALID_CATEGORIES, true ) ) {
-				throw new InvalidArgumentException( '关系存在非法的 category：' . $cat );
+				throw new InvalidArgumentException( sprintf( '关系「%s」存在非法的 category：%s', $rid, $cat ) );
+			}
+			$dir = (string) ( $rel['direction'] ?? 'bidirectional' );
+			if ( ! in_array( $dir, array( 'directed', 'bidirectional' ), true ) ) {
+				throw new InvalidArgumentException( sprintf( '关系「%s」存在非法的 direction：%s', $rid, $dir ) );
+			}
+			$rarcs = $rel['arcs'] ?? null;
+			if ( ! is_array( $rarcs ) || empty( $rarcs ) ) {
+				throw new InvalidArgumentException( sprintf( '关系「%s」必须包含至少一个作品层 (arcs)。', $rid ) );
+			}
+			foreach ( $rarcs as $ra ) {
+				$ra_id = (string) $ra;
+				if ( ! isset( $arc_ids[ $ra_id ] ) ) {
+					throw new InvalidArgumentException( sprintf( '关系「%s」引用了不存在的作品层 ID：%s', $rid, $ra_id ) );
+				}
+			}
+			$rel_by_id[ $rid ] = $rel;
+		}
+
+		foreach ( $rel_by_id as $rid => $rel ) {
+			if ( empty( $rel['supersedesId'] ) ) {
+				continue;
+			}
+			$curr = (string) $rel['supersedesId'];
+			$seen = array( $rid => true );
+			while ( '' !== $curr ) {
+				if ( ! isset( $rel_by_id[ $curr ] ) ) {
+					throw new InvalidArgumentException(
+						sprintf( '关系「%s」的演变前身 supersedesId 引用了不存在的关系：%s', $rid, $curr )
+					);
+				}
+				if ( isset( $seen[ $curr ] ) ) {
+					throw new InvalidArgumentException(
+						sprintf( '关系「%s」的演变链 (supersedesId) 存在循环引用。', $rid )
+					);
+				}
+				$seen[ $curr ] = true;
+				$curr          = ! empty( $rel_by_id[ $curr ]['supersedesId'] )
+					? (string) $rel_by_id[ $curr ]['supersedesId']
+					: '';
 			}
 		}
 	}
@@ -484,7 +617,8 @@ class Kiseki_Relation_Json_Store {
 		$tmp = sprintf( '%s.tmp.%d.%s', $target_path, getmypid(), uniqid( '', true ) );
 		$fh  = @fopen( $tmp, 'wb' );
 		if ( false === $fh ) {
-			throw new RuntimeException( '创建临时文件失败：' . $tmp );
+			error_log( '[kiseki-relation-graph] Failed to open temp file for write: ' . $tmp );
+			throw new RuntimeException( '创建临时图谱文件失败，请检查 uploads 目录写权限。' );
 		}
 
 		$total   = strlen( $encoded );
@@ -493,7 +627,8 @@ class Kiseki_Relation_Json_Store {
 			while ( $written < $total ) {
 				$chunk = fwrite( $fh, substr( $encoded, $written ) );
 				if ( false === $chunk || 0 === $chunk ) {
-					throw new RuntimeException( '写入临时文件失败：' . $tmp );
+					error_log( '[kiseki-relation-graph] Failed writing temp file: ' . $tmp );
+					throw new RuntimeException( '写入临时图谱文件失败，请检查磁盘空间与权限。' );
 				}
 				$written += $chunk;
 			}
@@ -510,7 +645,8 @@ class Kiseki_Relation_Json_Store {
 
 		if ( ! @rename( $tmp, $target_path ) ) {
 			@unlink( $tmp );
-			throw new RuntimeException( '原子替换文件失败：' . $target_path );
+			error_log( '[kiseki-relation-graph] Atomic rename failed for target: ' . $target_path );
+			throw new RuntimeException( '原子替换图谱文件失败，请检查目录写权限。' );
 		}
 	}
 
@@ -606,34 +742,46 @@ class Kiseki_Relation_Json_Store {
 	 * @param int[] $touched_post_ids Optional post IDs affected by a single-node/edge edit.
 	 */
 	private function flush_caches( array $touched_post_ids = array() ): void {
+		wp_cache_delete( self::OPTION_MANIFEST, 'options' );
+
+		if ( function_exists( 'get_page_by_path' ) ) {
+			$rel_page = get_page_by_path( 'relations' );
+			if ( $rel_page && ! empty( $rel_page->ID ) ) {
+				array_unshift( $touched_post_ids, (int) $rel_page->ID );
+			}
+		}
+
+		$clean_pids = array();
+		foreach ( array_unique( array_map( 'intval', $touched_post_ids ) ) as $pid ) {
+			if ( $pid > 0 ) {
+				$clean_pids[] = $pid;
+			}
+		}
+		$clean_pids = array_slice( $clean_pids, 0, 12 );
+
+		if ( function_exists( 'delete_post_meta' ) ) {
+			foreach ( $clean_pids as $pid ) {
+				delete_post_meta( $pid, '_elementor_element_cache' );
+			}
+		}
+
 		if ( function_exists( 'w3tc_flush_url' ) ) {
 			w3tc_flush_url( home_url( '/' ) );
 			w3tc_flush_url( home_url( '/relations/' ) );
-			if ( ! empty( $touched_post_ids ) && count( $touched_post_ids ) <= 10 ) {
-				foreach ( array_unique( array_map( 'intval', $touched_post_ids ) ) as $pid ) {
-					if ( $pid > 0 ) {
-						if ( function_exists( 'w3tc_flush_post' ) ) {
-							w3tc_flush_post( $pid );
-						} else {
-							$plink = get_permalink( $pid );
-							if ( $plink ) {
-								w3tc_flush_url( $plink );
-							}
-						}
+			w3tc_flush_url( set_url_scheme( home_url( '/relations/' ), 'https' ) );
+		}
+
+		if ( ! empty( $clean_pids ) ) {
+			foreach ( $clean_pids as $pid ) {
+				if ( function_exists( 'w3tc_flush_post' ) ) {
+					w3tc_flush_post( $pid );
+				} elseif ( function_exists( 'w3tc_flush_url' ) ) {
+					$plink = get_permalink( $pid );
+					if ( $plink ) {
+						w3tc_flush_url( $plink );
 					}
 				}
 			}
-			return;
 		}
-
-		if ( function_exists( 'w3tc_flush_post' ) && ! empty( $touched_post_ids ) && count( $touched_post_ids ) <= 10 ) {
-			foreach ( array_unique( array_map( 'intval', $touched_post_ids ) ) as $pid ) {
-				if ( $pid > 0 ) {
-					w3tc_flush_post( $pid );
-				}
-			}
-		}
-
-		wp_cache_delete( self::OPTION_MANIFEST, 'options' );
 	}
 }

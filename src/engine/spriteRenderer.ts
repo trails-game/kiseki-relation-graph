@@ -169,18 +169,74 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
+const SPRITE_BASE_W = 320;
+const SPRITE_BASE_H = 352; // Multiple of 32 so [2.5, 1.25, 0.625, 0.3125] yield exact integer sizes 800x880 -> 400x440 -> 200x220 -> 100x110
+const SPRITE_MIP_SCALES = [2.5, 1.25, 0.625, 0.3125] as const;
+
+/**
+ * Progressively step-halves high-res source avatars by <= 2x per step before the final
+ * Canvas 2D drawImage pass, avoiding Skia's single-pass >2x downscale pixel skipping on
+ * fine anime line-art (eyes, hair strands, crests).
+ */
+function getStepDownsampledSource(
+  img: HTMLImageElement,
+  targetPhysW: number,
+  targetPhysH: number
+): { source: CanvasImageSource; width: number; height: number } {
+  let curW = img.naturalWidth || img.width;
+  let curH = img.naturalHeight || img.height;
+  if (curW <= 0 || curH <= 0) {
+    return { source: img, width: 1, height: 1 };
+  }
+  let src: CanvasImageSource = img;
+  while (curW > targetPhysW * 1.85 && curH > targetPhysH * 1.85) {
+    const nextW = Math.max(1, Math.round(curW * 0.5));
+    const nextH = Math.max(1, Math.round(curH * 0.5));
+    const step = document.createElement('canvas');
+    step.width = nextW;
+    step.height = nextH;
+    const sctx = step.getContext('2d')!;
+    sctx.imageSmoothingEnabled = true;
+    sctx.imageSmoothingQuality = 'high';
+    sctx.drawImage(src, 0, 0, nextW, nextH);
+    src = step;
+    curW = nextW;
+    curH = nextH;
+  }
+  return { source: src, width: curW, height: curH };
+}
+
+export function applySupersampledSpriteMipBias(material: THREE.SpriteMaterial) {
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#ifdef USE_MAP
+        vec4 sampledDiffuseColor = texture2D( map, vMapUv, -0.55 );
+        diffuseColor *= sampledDiffuseColor;
+      #endif`
+    );
+  };
+  material.customProgramCacheKey = () => 'kr-sprite-lod-bias-055';
+}
+
 export function renderCompositeSpriteCanvas(
   canvas: HTMLCanvasElement,
   node: ResolvedNode,
-  img: HTMLImageElement | null
+  img: HTMLImageElement | null,
+  dpr = 2.5
 ) {
-  const W = 320;
-  const H = 340;
-  if (canvas.width !== W) canvas.width = W;
-  if (canvas.height !== H) canvas.height = H;
+  const W = SPRITE_BASE_W;
+  const H = SPRITE_BASE_H;
+  const targetW = Math.round(W * dpr);
+  const targetH = Math.round(H * dpr);
+  if (canvas.width !== targetW) canvas.width = targetW;
+  if (canvas.height !== targetH) canvas.height = targetH;
 
   const ctx = canvas.getContext('2d')!;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   const meta = getEntityTypeMeta(node.entityType);
   const accent = meta.color;
@@ -216,11 +272,14 @@ export function renderCompositeSpriteCanvas(
   ctx.fillRect(cx - r - 4, cy - r - 4, (r + 4) * 2, (r + 4) * 2);
 
   if (img) {
-    // Cover-fit image cleanly inside shape
-    const scale = Math.max((r * 2) / img.width, (r * 2) / img.height);
-    const dw = img.width * scale;
-    const dh = img.height * scale;
-    ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+    // Cover-fit image cleanly inside shape using step-halved source for crisp downsampling
+    const srcW = img.naturalWidth || img.width;
+    const srcH = img.naturalHeight || img.height;
+    const scale = Math.max((r * 2) / srcW, (r * 2) / srcH);
+    const dw = srcW * scale;
+    const dh = srcH * scale;
+    const stepped = getStepDownsampledSource(img, dw * dpr, dh * dpr);
+    ctx.drawImage(stepped.source, cx - dw / 2, cy - dh / 2, dw, dh);
   } else {
     drawFallbackEmblem(ctx, node, cx, cy, r, accent);
   }
@@ -296,40 +355,101 @@ export function renderCompositeSpriteCanvas(
   ctx.restore();
 }
 
+const MAX_SPRITE_CANVAS_CACHE = 240;
+const spriteMipmapCache = new Map<string, HTMLCanvasElement[]>();
+
+function buildSpriteAppearanceKey(node: ResolvedNode, hasLoadedImg: boolean): string {
+  return [
+    node.entityType,
+    node.name,
+    node.title ?? '',
+    node.isBridgeNode ? '1' : '0',
+    node.hasEvolution ? '1' : '0',
+    hasLoadedImg ? (node.avatarUrl ?? '') : '__fallback__',
+  ].join('\u001f');
+}
+
+function getOrRenderSpriteMipmaps(
+  node: ResolvedNode,
+  img: HTMLImageElement | null
+): HTMLCanvasElement[] {
+  const key = buildSpriteAppearanceKey(node, img !== null);
+  const hit = spriteMipmapCache.get(key);
+  if (hit) {
+    // Refresh LRU order
+    spriteMipmapCache.delete(key);
+    spriteMipmapCache.set(key, hit);
+    return hit;
+  }
+
+  const mipmaps = SPRITE_MIP_SCALES.map((scale) => {
+    const canvas = document.createElement('canvas');
+    renderCompositeSpriteCanvas(canvas, node, img, scale);
+    return canvas;
+  });
+
+  spriteMipmapCache.set(key, mipmaps);
+  if (spriteMipmapCache.size > MAX_SPRITE_CANVAS_CACHE) {
+    const oldestKey = spriteMipmapCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      spriteMipmapCache.delete(oldestKey);
+    }
+  }
+  return mipmaps;
+}
+
+function createMipmappedSpriteTexture(mipmaps: HTMLCanvasElement[]): THREE.CanvasTexture {
+  const texture = new THREE.CanvasTexture(mipmaps[0]);
+  texture.mipmaps = mipmaps as unknown as ImageData[];
+  texture.generateMipmaps = false;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearMipmapNearestFilter;
+  texture.magFilter = THREE.LinearFilter;
+  return texture;
+}
+
 /**
  * Builds a single-draw-call Three.js Sprite combining portrait/crest + nameplate,
- * and auto-updates its CanvasTexture once the remote CDN portrait finishes loading.
+ * backed by an LRU-cached vector-rasterized 2D canvas mipmap chain so close-up,
+ * mid-range, and distant 3D nodes keep crisp glyph and portrait edges.
  */
 export function createNodeThreeSprite(node: ResolvedNode): THREE.Sprite {
-  const canvas = document.createElement('canvas');
   let disposed = false;
+  let activeTexture: THREE.CanvasTexture | null = null;
+
   const onImgReady = () => {
     if (disposed) return;
     const loaded = requestAvatarImage(node.avatarUrl);
-    renderCompositeSpriteCanvas(canvas, node, loaded);
-    texture.needsUpdate = true;
+    if (!loaded) return;
+    const nextTexture = createMipmappedSpriteTexture(getOrRenderSpriteMipmaps(node, loaded));
+    const prevTexture = activeTexture;
+    activeTexture = nextTexture;
+    material.map = nextTexture;
+    material.needsUpdate = true;
+    prevTexture?.dispose();
   };
+
   const initialImg = requestAvatarImage(node.avatarUrl, onImgReady);
-
-  renderCompositeSpriteCanvas(canvas, node, initialImg);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.minFilter = THREE.LinearFilter;
-  texture.magFilter = THREE.LinearFilter;
+  activeTexture = createMipmappedSpriteTexture(getOrRenderSpriteMipmaps(node, initialImg));
 
   const material = new THREE.SpriteMaterial({
-    map: texture,
+    map: activeTexture,
     transparent: true,
+    depthTest: false,
     depthWrite: false,
   });
+  applySupersampledSpriteMipBias(material);
 
   const sprite = new THREE.Sprite(material);
+  // Render node sprites strictly above 3D link cylinders (renderOrder=10) and below edge labels (30);
+  // Three.js sorts transparent renderOrder=20 sprites back-to-front by camera Z every frame.
+  sprite.renderOrder = 20;
   sprite.userData.dispose = () => {
     if (disposed) return;
     disposed = true;
     removeAvatarListener(node.avatarUrl, onImgReady);
-    texture.dispose();
+    activeTexture?.dispose();
+    activeTexture = null;
     material.dispose();
   };
   const scaleBase =
@@ -340,6 +460,6 @@ export function createNodeThreeSprite(node: ResolvedNode): THREE.Sprite {
         : node.entityType === 'school' || node.entityType === 'family'
           ? 24
           : 21;
-  sprite.scale.set(scaleBase, scaleBase * (340 / 320), 1);
+  sprite.scale.set(scaleBase, scaleBase * (SPRITE_BASE_H / SPRITE_BASE_W), 1);
   return sprite;
 }

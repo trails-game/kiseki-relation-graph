@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react()],
   define: {
     'process.env.NODE_ENV': JSON.stringify('production'),
+    __KR_EMBED_DEMO_SEED__: JSON.stringify(false),
   },
   build: {
     outDir: path.resolve(__dirname, 'wp-plugin/kiseki-relation-graph/assets'),

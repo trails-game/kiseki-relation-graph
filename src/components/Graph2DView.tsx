@@ -532,6 +532,7 @@ export const Graph2DView: React.FC<Graph2DViewProps> = ({
     simLinksRef.current = clonedLinks;
 
     simRef.current?.stop();
+    simRef.current = null;
 
     // Ego-Centric Ring Mode around activeEgoCenterId
     if (egoFocusMode && activeEgoCenterId && clonedNodes.some((n) => n.id === activeEgoCenterId)) {
@@ -866,7 +867,10 @@ export const Graph2DView: React.FC<Graph2DViewProps> = ({
   };
 
   const adjustZoom = (deltaFactor: number) => {
-    const nextK = Math.max(0.32, Math.min(2.6, transformRef.current.k * deltaFactor));
+    const prevK = transformRef.current.k;
+    const nextK = Math.max(0.32, Math.min(2.6, prevK * deltaFactor));
+    transformRef.current.x = (transformRef.current.x / prevK) * nextK;
+    transformRef.current.y = (transformRef.current.y / prevK) * nextK;
     transformRef.current.k = nextK;
     setZoomTier(nextK < 0.58 ? 'macro' : nextK >= 1.08 ? 'detail' : 'mid');
     drawFrame();
@@ -881,6 +885,11 @@ export const Graph2DView: React.FC<Graph2DViewProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
+        onPointerLeave={() => {
+          if (dragStateRef.current.type === null) {
+            onHoverNode(null);
+          }
+        }}
         onDoubleClick={handleDoubleClick}
       />
       <div className="lod-hud-badge">

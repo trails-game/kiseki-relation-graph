@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  define: {
+    __KR_EMBED_DEMO_SEED__: JSON.stringify(true),
+  },
   resolve: {
     dedupe: ['three'],
   },

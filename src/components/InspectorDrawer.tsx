@@ -5,6 +5,8 @@ import {
   GitCommitHorizontal,
   BookOpen,
   ArrowRight,
+  ArrowLeft,
+  ArrowLeftRight,
   Sparkles,
 } from 'lucide-react';
 import {
@@ -26,6 +28,7 @@ interface InspectorDrawerProps {
   nodeMap: Map<string, ResolvedNode>;
   allEntities: EntityRecord[];
   allRelations: RelationRecord[];
+  canEdit?: boolean;
   onClose: () => void;
   onSelectNode: (nodeId: string) => void;
   onSwitchArc: (arcId: string) => void;
@@ -40,6 +43,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
   nodeMap,
   allEntities,
   allRelations,
+  canEdit = false,
   onClose,
   onSelectNode,
   onSwitchArc,
@@ -73,7 +77,12 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
           >
             关系弧详情 · {catMeta.label}
           </span>
-          <button type="button" className="clear-icon-btn" onClick={onClose}>
+          <button
+            type="button"
+            className="clear-icon-btn"
+            aria-label="关闭详情面板"
+            onClick={onClose}
+          >
             <X size={16} />
           </button>
         </div>
@@ -122,15 +131,17 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
           </div>
         )}
 
-        <div className="drawer-footer-actions">
-          <button
-            type="button"
-            className="hud-btn accent-btn full-width"
-            onClick={() => onEvolveRelation(selectedLink.id)}
-          >
-            <Sparkles size={14} /> 在新作品层演变此关系
-          </button>
-        </div>
+        {canEdit && (
+          <div className="drawer-footer-actions">
+            <button
+              type="button"
+              className="hud-btn accent-btn full-width"
+              onClick={() => onEvolveRelation(selectedLink.id)}
+            >
+              <Sparkles size={14} /> 在新作品层演变此关系
+            </button>
+          </div>
+        )}
       </aside>
     );
   }
@@ -138,9 +149,9 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
   // Node Inspector
   const node = selectedNode!;
   const typeMeta = getEntityTypeMeta(node.entityType);
-  const connectedLinks = activeLinks.filter(
-    (l) => l.sourceId === node.id || l.targetId === node.id
-  );
+  const connectedLinks = activeLinks
+    .filter((l) => l.sourceId === node.id || l.targetId === node.id)
+    .sort((a, b) => (b.weight ?? 3) - (a.weight ?? 3));
 
   // All cross-arc relations involving this entity (even outside currently selected arc!)
   const crossArcEvolutionItems = allRelations.filter(
@@ -161,7 +172,12 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
         >
           {typeMeta.label}
         </span>
-        <button type="button" className="clear-icon-btn" onClick={onClose}>
+        <button
+          type="button"
+          className="clear-icon-btn"
+          aria-label="关闭详情面板"
+          onClick={onClose}
+        >
           <X size={16} />
         </button>
       </div>
@@ -189,9 +205,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
               <button
                 type="button"
                 className="inline-jump-link"
-                onClick={() => {
-                  if (nodeMap.has(primaryOrg.id)) onSelectNode(primaryOrg.id);
-                }}
+                onClick={() => onSelectNode(primaryOrg.id)}
               >
                 {primaryOrg.canonicalName}
               </button>
@@ -221,6 +235,12 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                     key={arc.id}
                     className="evo-step-card"
                     onClick={() => onSwitchArc(arc.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSwitchArc(arc.id);
+                      }
+                    }}
                     role="button"
                     tabIndex={0}
                   >
@@ -278,19 +298,27 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                 >
                   <span className="type-dot" style={{ background: catMeta.color }} />
                   <span className="rel-other-name">{other.name}</span>
-                  <ArrowRight size={12} className="rel-arrow-ico" />
+                  {link.direction === 'bidirectional' ? (
+                    <ArrowLeftRight size={12} className="rel-arrow-ico" />
+                  ) : isOutgoing ? (
+                    <ArrowRight size={12} className="rel-arrow-ico" />
+                  ) : (
+                    <ArrowLeft size={12} className="rel-arrow-ico" />
+                  )}
                   <span className="rel-badge-txt" style={{ color: catMeta.color }}>
                     {link.priorLabel ? `✦ ${link.label}` : link.label}
                   </span>
                 </button>
-                <button
-                  type="button"
-                  className="mini-evolve-btn"
-                  title="在新作品层演变此关系"
-                  onClick={() => onEvolveRelation(link.id)}
-                >
-                  演变
-                </button>
+                {canEdit && (
+                  <button
+                    type="button"
+                    className="mini-evolve-btn"
+                    title="在新作品层演变此关系"
+                    onClick={() => onEvolveRelation(link.id)}
+                  >
+                    演变
+                  </button>
+                )}
               </div>
             );
           })}

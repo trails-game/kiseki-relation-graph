@@ -1,3 +1,7 @@
+declare global {
+  const __KR_EMBED_DEMO_SEED__: boolean;
+}
+
 export type EntityType = 'nation' | 'organization' | 'family' | 'school' | 'character';
 
 export type ImportanceTier = 'core' | 'supporting' | 'minor';

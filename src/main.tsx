@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
+import { GraphErrorBoundary } from './components/GraphErrorBoundary';
 import { ViewerMountConfig } from './types/graph';
 import './styles.css';
 
@@ -18,7 +19,9 @@ function mount(el: HTMLElement, config?: ViewerMountConfig) {
   el.dataset.krMounted = '1';
   ReactDOM.createRoot(el).render(
     <React.StrictMode>
-      <App config={config} />
+      <GraphErrorBoundary viewKey="app-root">
+        <App config={config} />
+      </GraphErrorBoundary>
     </React.StrictMode>
   );
 }

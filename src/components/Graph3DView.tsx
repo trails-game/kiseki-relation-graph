@@ -6,7 +6,10 @@ import {
   ResolvedLink,
   ResolvedNode,
 } from '../types/graph';
-import { createNodeThreeSprite } from '../engine/spriteRenderer';
+import {
+  applySupersampledSpriteMipBias,
+  createNodeThreeSprite,
+} from '../engine/spriteRenderer';
 
 interface Graph3DViewProps {
   nodes: ResolvedNode[];
@@ -70,20 +73,29 @@ function drawPillRect(
   ctx.closePath();
 }
 
-function createEdgeLabelSprite(label: string, color: string, hasPrior: boolean): THREE.Sprite {
+interface CachedEdgeLabelBitmap {
+  mipmaps: HTMLCanvasElement[];
+  width: number;
+  height: number;
+}
+
+const EDGE_LABEL_MIP_SCALES = [4, 2, 1, 0.5] as const;
+const MAX_EDGE_LABEL_CANVAS_CACHE = 600;
+const edgeLabelCanvasCache = new Map<string, CachedEdgeLabelBitmap>();
+
+function renderEdgeLabelCanvasAtScale(
+  display: string,
+  color: string,
+  fontSpec: string,
+  W: number,
+  H: number,
+  dpr: number
+): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
-  const display = hasPrior ? `✦ ${label}` : label;
-  const fontSpec =
-    '600 22px "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
-  ctx.font = fontSpec;
-  const textW = ctx.measureText(display).width;
-  const W = Math.ceil(textW + 34);
-  const H = 42;
-  const dpr = 2;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  ctx.scale(dpr, dpr);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   ctx.font = fontSpec;
   ctx.fillStyle = 'rgba(8, 13, 27, 0.92)';
@@ -97,10 +109,53 @@ function createEdgeLabelSprite(label: string, color: string, hasPrior: boolean):
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(display, W / 2, H / 2 + 1);
+  return canvas;
+}
 
-  const tex = new THREE.CanvasTexture(canvas);
+function getOrRenderEdgeLabelBitmap(display: string, color: string): CachedEdgeLabelBitmap {
+  const key = `${color}\u001f${display}`;
+  const hit = edgeLabelCanvasCache.get(key);
+  if (hit) {
+    edgeLabelCanvasCache.delete(key);
+    edgeLabelCanvasCache.set(key, hit);
+    return hit;
+  }
+
+  const measureCanvas = document.createElement('canvas');
+  const measureCtx = measureCanvas.getContext('2d')!;
+  const fontSpec =
+    '600 22px "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+  measureCtx.font = fontSpec;
+  const textW = measureCtx.measureText(display).width;
+  // Round logical width to an even integer so 4x, 2x, 1x, 0.5x mip levels have exact integer dimensions
+  const rawW = Math.ceil(textW + 34);
+  const W = rawW % 2 === 0 ? rawW : rawW + 1;
+  const H = 42; // 42 * [4, 2, 1, 0.5] = [168, 84, 42, 21] exact half-sizes
+
+  const mipmaps = EDGE_LABEL_MIP_SCALES.map((scale) =>
+    renderEdgeLabelCanvasAtScale(display, color, fontSpec, W, H, scale)
+  );
+
+  const entry: CachedEdgeLabelBitmap = { mipmaps, width: W, height: H };
+  edgeLabelCanvasCache.set(key, entry);
+  if (edgeLabelCanvasCache.size > MAX_EDGE_LABEL_CANVAS_CACHE) {
+    const oldestKey = edgeLabelCanvasCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      edgeLabelCanvasCache.delete(oldestKey);
+    }
+  }
+  return entry;
+}
+
+function createEdgeLabelSprite(label: string, color: string, hasPrior: boolean): THREE.Sprite {
+  const display = hasPrior ? `✦ ${label}` : label;
+  const { mipmaps, width: W, height: H } = getOrRenderEdgeLabelBitmap(display, color);
+
+  const tex = new THREE.CanvasTexture(mipmaps[0]);
+  tex.mipmaps = mipmaps as unknown as ImageData[];
+  tex.generateMipmaps = false;
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.minFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapNearestFilter;
   tex.magFilter = THREE.LinearFilter;
   const mat = new THREE.SpriteMaterial({
     map: tex,
@@ -108,6 +163,7 @@ function createEdgeLabelSprite(label: string, color: string, hasPrior: boolean):
     depthTest: false,
     depthWrite: false,
   });
+  applySupersampledSpriteMipBias(mat);
   const sprite = new THREE.Sprite(mat);
   sprite.renderOrder = 30;
   sprite.userData.isEdgeLabel = true;
@@ -177,6 +233,13 @@ function syncLinkGroupPosition(
   }
 }
 
+function escapeTooltipHtml(raw: string): string {
+  return raw.replace(
+    /[&<>"']/g,
+    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] ?? ch
+  );
+}
+
 function disposeThreeSprite(sprite: THREE.Sprite | undefined | null) {
   if (!sprite) return;
   if (typeof sprite.userData?.dispose === 'function') {
@@ -227,6 +290,7 @@ export const Graph3DView: React.FC<Graph3DViewProps> = ({
 
   const selectedNodeIdRef = useRef<string | null>(selectedNodeId);
   selectedNodeIdRef.current = selectedNodeId;
+  const lastFlownNodeIdRef = useRef<string | null>(null);
 
   const callbacksRef = useRef({ onSelectNode, onHoverNode, onSelectLink });
   callbacksRef.current = { onSelectNode, onHoverNode, onSelectLink };
@@ -280,7 +344,13 @@ export const Graph3DView: React.FC<Graph3DViewProps> = ({
         return sprite.scale.x;
       })();
     const factor = isPrimary ? 1.18 : isHighlighted && hasActiveFilter ? 1.05 : 1.0;
-    sprite.scale.set(baseScale * factor, baseScale * (340 / 320) * factor, 1);
+    const aspect =
+      sprite.userData.aspect ??
+      (() => {
+        sprite.userData.aspect = sprite.scale.y / (sprite.scale.x || 1);
+        return sprite.userData.aspect as number;
+      })();
+    sprite.scale.set(baseScale * factor, baseScale * aspect * factor, 1);
   };
 
   const syncSingleLinkLabel = (
@@ -349,6 +419,8 @@ export const Graph3DView: React.FC<Graph3DViewProps> = ({
     const fg = new ForceGraph3D(el, { controlType: 'orbit' })
       .backgroundColor('#060913')
       .showNavInfo(false)
+      .nodeLabel((obj: object) => escapeTooltipHtml((obj as ResolvedNode).name ?? ''))
+      .linkLabel(() => '')
       .linkHoverPrecision(4)
       .nodeRelSize(6)
       .nodeThreeObject((obj: object) => {
@@ -360,7 +432,12 @@ export const Graph3DView: React.FC<Graph3DViewProps> = ({
         const sprite = createNodeThreeSprite(node);
         spriteMapRef.current.set(node.id, sprite);
         applyNodeSpriteHighlight(node.id, sprite);
-        return sprite;
+        const holder = new THREE.Group();
+        // Set groupOrder = 20 (strictly above three-forcegraph's link Group renderOrder = 10
+        // and below edge label Group renderOrder = 30) so link tubes never paint over portraits.
+        holder.renderOrder = 20;
+        holder.add(sprite);
+        return holder;
       })
       .linkCurvature((l: object) => Math.abs((l as ResolvedLink).curvature))
       .linkCurveRotation((l: object) => (l as ResolvedLink).curveRotation)
@@ -508,12 +585,26 @@ export const Graph3DView: React.FC<Graph3DViewProps> = ({
     graphRef.current = fg;
     el.__krGraph3d = fg;
 
+    const syncPixelRatio = () => {
+      const renderer = fg.renderer?.();
+      if (renderer) {
+        const targetDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        if (renderer.getPixelRatio() !== targetDpr) {
+          renderer.setPixelRatio(targetDpr);
+          fg.postProcessingComposer?.()?.setPixelRatio?.(targetDpr);
+        }
+      }
+    };
+    syncPixelRatio();
+
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const { width, height } = entry.contentRect;
-        if (width > 0 && height > 0) {
-          fg.width(width);
-          fg.height(height);
+        const w = Math.round(entry.contentRect.width);
+        const h = Math.round(entry.contentRect.height);
+        if (w > 0 && h > 0) {
+          syncPixelRatio();
+          fg.width(w);
+          fg.height(h);
         }
       }
     });
@@ -617,10 +708,15 @@ export const Graph3DView: React.FC<Graph3DViewProps> = ({
     };
   }, [nodes, links]);
 
-  // Smoothly fly camera when user selects a node (with settle retry on cross-arc switches)
+  // Smoothly fly camera when user selects a different node (with settle retry on cross-arc switches)
   useEffect(() => {
+    if (!selectedNodeId) {
+      lastFlownNodeIdRef.current = null;
+      return;
+    }
     const fg = graphRef.current;
-    if (!fg || !selectedNodeId) return;
+    if (!fg) return;
+    if (lastFlownNodeIdRef.current === selectedNodeId) return;
 
     let retryTimer: number | undefined;
     const attemptFly = (attempt: number) => {
@@ -655,6 +751,7 @@ export const Graph3DView: React.FC<Graph3DViewProps> = ({
           ? { x: fx, y: fy + 26, z: fz + dist }
           : { x: fx * ratio, y: fy * ratio + 24, z: fz * ratio };
 
+      lastFlownNodeIdRef.current = selectedNodeId;
       suppressAutoHoverRef.current = true;
       inst.cameraPosition(newPos, { x: fx, y: fy, z: fz }, 750);
     };

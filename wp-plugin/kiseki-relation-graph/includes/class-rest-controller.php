@@ -146,8 +146,19 @@ class Kiseki_Relation_Rest_Controller {
 	}
 
 	public function get_public_graph(): WP_REST_Response {
-		$response = new WP_REST_Response( $this->store->read_dataset(), 200 );
-		$response->header( 'Cache-Control', 'public, max-age=300' );
+		try {
+			$manifest = $this->store->get_manifest();
+			$file_url = isset( $manifest['fileUrl'] ) ? esc_url_raw( (string) $manifest['fileUrl'], array( 'http', 'https' ) ) : '';
+		} catch ( Throwable $e ) {
+			error_log( '[kiseki-relation-graph] get_public_graph manifest fallback: ' . $e->getMessage() );
+			$file_url = esc_url_raw( $this->store->format_public_url( KISEKI_RELATION_PLUGIN_URL . 'seed/zemuria.seed.json' ), array( 'http', 'https' ) );
+		}
+		if ( '' === $file_url ) {
+			return new WP_REST_Response( array( 'message' => '图谱数据暂时不可用。' ), 500 );
+		}
+		$response = new WP_REST_Response( null, 302 );
+		$response->header( 'Location', $file_url );
+		$response->header( 'Cache-Control', 'public, max-age=60' );
 		return $response;
 	}
 
@@ -205,10 +216,20 @@ class Kiseki_Relation_Rest_Controller {
 							if ( ! isset( $params['relation'] ) || ! is_array( $params['relation'] ) ) {
 								throw new InvalidArgumentException( '关系数据不完整。' );
 							}
-							$rel   = $this->sanitize_relation( $params['relation'] );
-							$found = false;
+							$rel            = $this->sanitize_relation( $params['relation'] );
+							$found          = false;
+							$touched_ent_id = array(
+								$rel['source'] => true,
+								$rel['target'] => true,
+							);
 							foreach ( $dataset['relations'] as $idx => $existing ) {
 								if ( ( $existing['id'] ?? '' ) === $rel['id'] ) {
+									if ( ! empty( $existing['source'] ) ) {
+										$touched_ent_id[ (string) $existing['source'] ] = true;
+									}
+									if ( ! empty( $existing['target'] ) ) {
+										$touched_ent_id[ (string) $existing['target'] ] = true;
+									}
 									$dataset['relations'][ $idx ] = $rel;
 									$found                        = true;
 									break;
@@ -219,14 +240,12 @@ class Kiseki_Relation_Rest_Controller {
 							}
 
 							$ensure = $params['ensureEntityArcs'] ?? array();
-							if ( is_array( $ensure ) && ! empty( $ensure ) ) {
-								foreach ( $dataset['entities'] as $eidx => $ent ) {
-									$ent_id = (string) ( $ent['id'] ?? '' );
-									if ( $ent_id === $rel['source'] || $ent_id === $rel['target'] ) {
-										if ( ! empty( $ent['wpPostId'] ) ) {
-											$touched_post_ids[] = (int) $ent['wpPostId'];
-										}
-									}
+							foreach ( $dataset['entities'] as $eidx => $ent ) {
+								$ent_id = (string) ( $ent['id'] ?? '' );
+								if ( isset( $touched_ent_id[ $ent_id ] ) && ! empty( $ent['wpPostId'] ) ) {
+									$touched_post_ids[] = (int) $ent['wpPostId'];
+								}
+								if ( is_array( $ensure ) && ! empty( $ensure ) ) {
 									foreach ( $ensure as $pair ) {
 										if ( ! is_array( $pair ) ) {
 											continue;
@@ -246,7 +265,26 @@ class Kiseki_Relation_Rest_Controller {
 							break;
 
 						case 'delete_relation':
-							$rid = $this->sanitize_slug_id( $params['relationId'] ?? '', 'relationId' );
+							$rid            = $this->sanitize_slug_id( $params['relationId'] ?? '', 'relationId' );
+							$touched_ent_id = array();
+							foreach ( $dataset['relations'] as $r ) {
+								if ( ( $r['id'] ?? '' ) === $rid ) {
+									if ( ! empty( $r['source'] ) ) {
+										$touched_ent_id[ (string) $r['source'] ] = true;
+									}
+									if ( ! empty( $r['target'] ) ) {
+										$touched_ent_id[ (string) $r['target'] ] = true;
+									}
+								}
+							}
+							if ( ! empty( $touched_ent_id ) ) {
+								foreach ( $dataset['entities'] as $ent ) {
+									$ent_id = (string) ( $ent['id'] ?? '' );
+									if ( isset( $touched_ent_id[ $ent_id ] ) && ! empty( $ent['wpPostId'] ) ) {
+										$touched_post_ids[] = (int) $ent['wpPostId'];
+									}
+								}
+							}
 							$dataset['relations'] = array_values(
 								array_filter(
 									$dataset['relations'],
@@ -379,14 +417,19 @@ class Kiseki_Relation_Rest_Controller {
 								throw new InvalidArgumentException( '至少需要保留一个作品层，无法删除最后一个作品层。' );
 							}
 
+							$orphan_names = array();
 							foreach ( $dataset['entities'] as $eidx => $ent ) {
 								if ( ! empty( $ent['arcs'] ) && is_array( $ent['arcs'] ) ) {
-									$dataset['entities'][ $eidx ]['arcs'] = array_values(
+									$next_earcs = array_values(
 										array_filter(
 											$ent['arcs'],
 											static fn( $x ): bool => (string) $x !== $aid
 										)
 									);
+									if ( empty( $next_earcs ) ) {
+										$orphan_names[] = (string) ( $ent['canonicalName'] ?? $ent['id'] );
+									}
+									$dataset['entities'][ $eidx ]['arcs'] = $next_earcs;
 								}
 								if ( isset( $ent['arcOverrides'][ $aid ] ) ) {
 									unset( $dataset['entities'][ $eidx ]['arcOverrides'][ $aid ] );
@@ -394,6 +437,17 @@ class Kiseki_Relation_Rest_Controller {
 										unset( $dataset['entities'][ $eidx ]['arcOverrides'] );
 									}
 								}
+							}
+							if ( ! empty( $orphan_names ) ) {
+								$sample = implode( '、', array_slice( $orphan_names, 0, 5 ) );
+								throw new InvalidArgumentException(
+									sprintf(
+										'无法删除作品层「%s」：仍有 %d 个实体仅归属于该作品层（如：%s），请先将其迁移至其他作品层或删除。',
+										$aid,
+										count( $orphan_names ),
+										$sample
+									)
+								);
 							}
 
 							$removed_rel_ids = array();
@@ -422,6 +476,103 @@ class Kiseki_Relation_Rest_Controller {
 							$dataset['relations'] = $kept_relations;
 							break;
 
+						case 'batch_patch':
+							$raw_entities  = isset( $params['entities'] ) && is_array( $params['entities'] ) ? $params['entities'] : array();
+							$raw_relations = isset( $params['relations'] ) && is_array( $params['relations'] ) ? $params['relations'] : array();
+							if ( empty( $raw_entities ) && empty( $raw_relations ) ) {
+								throw new InvalidArgumentException( '批量保存内容为空。' );
+							}
+							if ( count( $raw_entities ) > 1000 || count( $raw_relations ) > 5000 ) {
+								throw new InvalidArgumentException( '单次批量保存条目数超过安全上限。' );
+							}
+
+							if ( ! empty( $raw_entities ) ) {
+								$ent_idx_map = array();
+								foreach ( $dataset['entities'] as $idx => $existing ) {
+									if ( ! empty( $existing['id'] ) ) {
+										$ent_idx_map[ (string) $existing['id'] ] = $idx;
+									}
+								}
+								foreach ( $raw_entities as $raw_ent ) {
+									if ( ! is_array( $raw_ent ) ) {
+										throw new InvalidArgumentException( '批量实体数据包含无效项。' );
+									}
+									$ent = $this->sanitize_entity( $raw_ent, true );
+									if ( ! empty( $ent['wpPostId'] ) ) {
+										$touched_post_ids[] = (int) $ent['wpPostId'];
+									}
+									if ( isset( $ent_idx_map[ $ent['id'] ] ) ) {
+										$idx = $ent_idx_map[ $ent['id'] ];
+										if ( ! empty( $dataset['entities'][ $idx ]['wpPostId'] ) ) {
+											$touched_post_ids[] = (int) $dataset['entities'][ $idx ]['wpPostId'];
+										}
+										$dataset['entities'][ $idx ] = $ent;
+									} else {
+										$ent_idx_map[ $ent['id'] ] = count( $dataset['entities'] );
+										$dataset['entities'][]     = $ent;
+									}
+								}
+							}
+
+							$touched_ent_id = array();
+							if ( ! empty( $raw_relations ) ) {
+								$rel_idx_map = array();
+								foreach ( $dataset['relations'] as $idx => $existing ) {
+									if ( ! empty( $existing['id'] ) ) {
+										$rel_idx_map[ (string) $existing['id'] ] = $idx;
+									}
+								}
+								foreach ( $raw_relations as $raw_rel ) {
+									if ( ! is_array( $raw_rel ) ) {
+										throw new InvalidArgumentException( '批量关系数据包含无效项。' );
+									}
+									$rel                               = $this->sanitize_relation( $raw_rel );
+									$touched_ent_id[ $rel['source'] ]  = true;
+									$touched_ent_id[ $rel['target'] ]  = true;
+									if ( isset( $rel_idx_map[ $rel['id'] ] ) ) {
+										$idx  = $rel_idx_map[ $rel['id'] ];
+										$prev = $dataset['relations'][ $idx ];
+										if ( ! empty( $prev['source'] ) ) {
+											$touched_ent_id[ (string) $prev['source'] ] = true;
+										}
+										if ( ! empty( $prev['target'] ) ) {
+											$touched_ent_id[ (string) $prev['target'] ] = true;
+										}
+										$dataset['relations'][ $idx ] = $rel;
+									} else {
+										$rel_idx_map[ $rel['id'] ] = count( $dataset['relations'] );
+										$dataset['relations'][]    = $rel;
+									}
+								}
+							}
+
+							$ensure = $params['ensureEntityArcs'] ?? array();
+							if ( ! empty( $touched_ent_id ) || ( is_array( $ensure ) && ! empty( $ensure ) ) ) {
+								foreach ( $dataset['entities'] as $eidx => $ent ) {
+									$ent_id = (string) ( $ent['id'] ?? '' );
+									if ( isset( $touched_ent_id[ $ent_id ] ) && ! empty( $ent['wpPostId'] ) ) {
+										$touched_post_ids[] = (int) $ent['wpPostId'];
+									}
+									if ( is_array( $ensure ) && ! empty( $ensure ) ) {
+										foreach ( $ensure as $pair ) {
+											if ( ! is_array( $pair ) ) {
+												continue;
+											}
+											$pair_eid = $this->sanitize_optional_id( $pair['entityId'] ?? '' );
+											$pair_aid = $this->sanitize_optional_id( $pair['arcId'] ?? '' );
+											if ( '' !== $pair_eid && $pair_eid === $ent_id && '' !== $pair_aid ) {
+												$arcs = isset( $ent['arcs'] ) && is_array( $ent['arcs'] ) ? $ent['arcs'] : array();
+												if ( ! in_array( $pair_aid, $arcs, true ) ) {
+													$arcs[]                               = $pair_aid;
+													$dataset['entities'][ $eidx ]['arcs'] = array_values( $arcs );
+												}
+											}
+										}
+									}
+								}
+							}
+							break;
+
 						case 'republish':
 							break;
 
@@ -433,7 +584,9 @@ class Kiseki_Relation_Rest_Controller {
 				$actor,
 				$base_version,
 				$summary,
-				$touched_post_ids
+				static function () use ( &$touched_post_ids ): array {
+					return $touched_post_ids;
+				}
 			);
 
 			return new WP_REST_Response( $result, 200 );
@@ -446,8 +599,11 @@ class Kiseki_Relation_Rest_Controller {
 				),
 				409
 			);
-		} catch ( Throwable $e ) {
+		} catch ( InvalidArgumentException $e ) {
 			return new WP_REST_Response( array( 'message' => $e->getMessage() ), 400 );
+		} catch ( Throwable $e ) {
+			error_log( '[kiseki-relation-graph] post_admin_patch error: ' . $e->getMessage() );
+			return new WP_REST_Response( array( 'message' => '服务器保存图谱变更时发生内部错误，请查看服务端日志。' ), 500 );
 		}
 	}
 
@@ -471,7 +627,10 @@ class Kiseki_Relation_Rest_Controller {
 			if ( '' === trim( $content ) ) {
 				throw new InvalidArgumentException( '导入内容不能为空。' );
 			}
-			$base_version = $this->extract_base_version( $params );
+			if ( strlen( $content ) > 15 * 1024 * 1024 ) {
+			throw new InvalidArgumentException( '导入内容体积超过 15MB 安全限制。' );
+		}
+		$base_version = $this->extract_base_version( $params );
 
 			$result = $this->store->mutate_and_publish(
 				function ( array $dataset ) use ( $mode, $raw_format, $content ): array {
@@ -498,8 +657,11 @@ class Kiseki_Relation_Rest_Controller {
 				),
 				409
 			);
-		} catch ( Throwable $e ) {
+		} catch ( InvalidArgumentException $e ) {
 			return new WP_REST_Response( array( 'message' => $e->getMessage() ), 400 );
+		} catch ( Throwable $e ) {
+			error_log( '[kiseki-relation-graph] post_admin_import error: ' . $e->getMessage() );
+			return new WP_REST_Response( array( 'message' => '服务器执行批量导入时发生内部错误，请查看服务端日志。' ), 500 );
 		}
 	}
 
@@ -512,7 +674,10 @@ class Kiseki_Relation_Rest_Controller {
 		$actor = $this->resolve_actor();
 
 		try {
-			$base_version = $this->extract_base_version( $params );
+			if ( strlen( $content ) > 15 * 1024 * 1024 ) {
+			throw new InvalidArgumentException( '导入内容体积超过 15MB 安全限制。' );
+		}
+		$base_version = $this->extract_base_version( $params );
 			$result       = $this->store->restore_backup( $file, $actor, $base_version );
 			return new WP_REST_Response( $result, 200 );
 		} catch ( Kiseki_Relation_Conflict_Exception $e ) {
@@ -524,8 +689,11 @@ class Kiseki_Relation_Rest_Controller {
 				),
 				409
 			);
-		} catch ( Throwable $e ) {
+		} catch ( InvalidArgumentException $e ) {
 			return new WP_REST_Response( array( 'message' => $e->getMessage() ), 400 );
+		} catch ( Throwable $e ) {
+			error_log( '[kiseki-relation-graph] post_admin_restore error: ' . $e->getMessage() );
+			return new WP_REST_Response( array( 'message' => '服务器回滚历史备份时发生内部错误，请查看服务端日志。' ), 500 );
 		}
 	}
 
@@ -702,14 +870,54 @@ class Kiseki_Relation_Rest_Controller {
 		return $dataset;
 	}
 
-	private function apply_csv_import( array $dataset, string $content, string $mode ): array {
+	private function parse_csv_rows( string $content ): array {
 		$clean_csv = trim( (string) preg_replace( '/^\xEF\xBB\xBF/', '', $content ) );
-		$lines     = preg_split( '/\r\n|\r|\n/', $clean_csv );
-		if ( ! $lines || count( $lines ) < 2 ) {
+		if ( '' === $clean_csv ) {
+			return array();
+		}
+		$fp = fopen( 'php://temp', 'r+' );
+		if ( false === $fp ) {
+			throw new RuntimeException( '无法初始化 CSV 内存缓冲流。' );
+		}
+		try {
+			fwrite( $fp, $clean_csv );
+			rewind( $fp );
+			$rows = array();
+			while ( false !== ( $cols = fgetcsv( $fp, 0, ',', '"', '' ) ) ) {
+				if ( array( null ) === $cols ) {
+					continue;
+				}
+				$non_empty = false;
+				foreach ( $cols as $c ) {
+					if ( null !== $c && '' !== trim( (string) $c ) ) {
+						$non_empty = true;
+						break;
+					}
+				}
+				if ( $non_empty ) {
+					$rows[] = $cols;
+				}
+			}
+			return $rows;
+		} finally {
+			fclose( $fp );
+		}
+	}
+
+	private function unescape_csv_formula_guard( string $val ): string {
+		if ( strlen( $val ) >= 2 && "'" === $val[0] && str_contains( "=+-@\t\r", $val[1] ) ) {
+			return substr( $val, 1 );
+		}
+		return $val;
+	}
+
+	private function apply_csv_import( array $dataset, string $content, string $mode ): array {
+		$parsed_rows = $this->parse_csv_rows( $content );
+		if ( count( $parsed_rows ) < 2 ) {
 			throw new InvalidArgumentException( 'CSV 内容为空或缺少数据行。' );
 		}
 
-		$raw_headers = str_getcsv( (string) array_shift( $lines ) );
+		$raw_headers = array_shift( $parsed_rows );
 		$headers     = array_map( static fn( $h ): string => trim( (string) $h ), $raw_headers );
 
 		// Support Entity CSV import if headers describe entities (canonicalName / entityType without source/target)
@@ -725,15 +933,12 @@ class Kiseki_Relation_Rest_Controller {
 				}
 			}
 			$imported_count = 0;
-			foreach ( $lines as $line ) {
-				if ( '' === trim( $line ) ) {
-					continue;
-				}
-				$cols = str_getcsv( $line );
-				$row  = array();
+			foreach ( $parsed_rows as $cols ) {
+				$row = array();
 				foreach ( $headers as $h_idx => $h_name ) {
 					if ( '' !== $h_name ) {
-						$row[ $h_name ] = isset( $cols[ $h_idx ] ) ? trim( (string) $cols[ $h_idx ] ) : '';
+						$cell           = isset( $cols[ $h_idx ] ) ? trim( (string) $cols[ $h_idx ] ) : '';
+						$row[ $h_name ] = $this->unescape_csv_formula_guard( $cell );
 					}
 				}
 				$cname = $row['canonicalName'] ?? ( $row['name'] ?? '' );
@@ -774,8 +979,14 @@ class Kiseki_Relation_Rest_Controller {
 		}
 
 		// Relation CSV: id,source,sourceName,target,targetName,category,label,direction,arcs,supersedesId,status,weight,note
-		$name_to_id = $this->build_entity_lookup_map( $dataset['entities'] );
-		$rel_map    = array();
+		$name_to_id      = $this->build_entity_lookup_map( $dataset['entities'] );
+		$known_entity_id = array();
+		foreach ( $dataset['entities'] as $e ) {
+			if ( ! empty( $e['id'] ) ) {
+				$known_entity_id[ (string) $e['id'] ] = true;
+			}
+		}
+		$rel_map = array();
 		if ( 'merge' === $mode ) {
 			foreach ( $dataset['relations'] as $r ) {
 				$rel_map[ $r['id'] ] = $r;
@@ -783,15 +994,12 @@ class Kiseki_Relation_Rest_Controller {
 		}
 
 		$imported_count = 0;
-		foreach ( $lines as $line ) {
-			if ( '' === trim( $line ) ) {
-				continue;
-			}
-			$cols = str_getcsv( $line );
-			$row  = array();
+		foreach ( $parsed_rows as $row_idx => $cols ) {
+			$row = array();
 			foreach ( $headers as $h_idx => $h_name ) {
 				if ( '' !== $h_name ) {
-					$row[ $h_name ] = isset( $cols[ $h_idx ] ) ? trim( (string) $cols[ $h_idx ] ) : '';
+					$cell           = isset( $cols[ $h_idx ] ) ? trim( (string) $cols[ $h_idx ] ) : '';
+					$row[ $h_name ] = $this->unescape_csv_formula_guard( $cell );
 				}
 			}
 
@@ -804,8 +1012,18 @@ class Kiseki_Relation_Rest_Controller {
 
 			$norm_src  = $this->normalize_entity_name( $raw_src );
 			$norm_tgt  = $this->normalize_entity_name( $raw_tgt );
-			$source_id = $name_to_id[ $raw_src ] ?? ( $name_to_id[ $norm_src ] ?? $raw_src );
-			$target_id = $name_to_id[ $raw_tgt ] ?? ( $name_to_id[ $norm_tgt ] ?? $raw_tgt );
+			$source_id = $name_to_id[ $raw_src ] ?? ( $name_to_id[ $norm_src ] ?? ( isset( $known_entity_id[ $raw_src ] ) ? $raw_src : '' ) );
+			$target_id = $name_to_id[ $raw_tgt ] ?? ( $name_to_id[ $norm_tgt ] ?? ( isset( $known_entity_id[ $raw_tgt ] ) ? $raw_tgt : '' ) );
+			if ( '' === $source_id ) {
+				throw new InvalidArgumentException(
+					sprintf( '关系 CSV 第 %d 行的源实体「%s」未匹配到任何已存在实体。', $row_idx + 2, $raw_src )
+				);
+			}
+			if ( '' === $target_id ) {
+				throw new InvalidArgumentException(
+					sprintf( '关系 CSV 第 %d 行的目标实体「%s」未匹配到任何已存在实体。', $row_idx + 2, $raw_tgt )
+				);
+			}
 
 			$arcs = ! empty( $row['arcs'] )
 				? array_values( array_filter( array_map( 'trim', (array) preg_split( '/[|,]/', $row['arcs'] ) ) ) )
@@ -1165,8 +1383,9 @@ class Kiseki_Relation_Rest_Controller {
 		}
 
 		try {
-			$shared_strings = array();
-			$ss_xml         = $this->read_zip_entry_guarded( $zip, 'xl/sharedStrings.xml', false );
+			$total_xml_bytes = 0;
+			$shared_strings  = array();
+			$ss_xml          = $this->read_zip_entry_guarded( $zip, 'xl/sharedStrings.xml', false, $total_xml_bytes );
 			if ( '' !== $ss_xml ) {
 				$ss = $this->parse_xml_safe( $ss_xml, 'xl/sharedStrings.xml' );
 				if ( isset( $ss->si ) ) {
@@ -1189,9 +1408,9 @@ class Kiseki_Relation_Rest_Controller {
 				}
 			}
 
-			$rels_xml    = $this->read_zip_entry_guarded( $zip, 'xl/_rels/workbook.xml.rels', true );
-			$rels        = $this->parse_xml_safe( $rels_xml, 'xl/_rels/workbook.xml.rels' );
-			$rel_targets = array();
+			$rels_xml        = $this->read_zip_entry_guarded( $zip, 'xl/_rels/workbook.xml.rels', true, $total_xml_bytes );
+			$rels            = $this->parse_xml_safe( $rels_xml, 'xl/_rels/workbook.xml.rels' );
+			$rel_targets     = array();
 			if ( isset( $rels->Relationship ) ) {
 				foreach ( $rels->Relationship as $rel ) {
 					$rid    = (string) $rel['Id'];
@@ -1203,19 +1422,24 @@ class Kiseki_Relation_Rest_Controller {
 				}
 			}
 
-			$wb_xml = $this->read_zip_entry_guarded( $zip, 'xl/workbook.xml', true );
+			$wb_xml = $this->read_zip_entry_guarded( $zip, 'xl/workbook.xml', true, $total_xml_bytes );
 			$wb     = $this->parse_xml_safe( $wb_xml, 'xl/workbook.xml' );
 			$out    = array();
 
 			if ( isset( $wb->sheets->sheet ) ) {
+				$sheet_count = 0;
 				foreach ( $wb->sheets->sheet as $sheet_el ) {
+					++$sheet_count;
+					if ( $sheet_count > 32 ) {
+						throw new InvalidArgumentException( '.xlsx 工作表数量超过 32 个上限。' );
+					}
 					$sheet_name = trim( (string) $sheet_el['name'] );
 					$r_attrs    = $sheet_el->attributes( 'http://schemas.openxmlformats.org/officeDocument/2006/relationships' );
 					$rid        = isset( $r_attrs['id'] ) ? (string) $r_attrs['id'] : (string) $sheet_el['id'];
 					if ( '' === $sheet_name || empty( $rel_targets[ $rid ] ) ) {
 						continue;
 					}
-					$ws_xml = $this->read_zip_entry_guarded( $zip, $rel_targets[ $rid ], false );
+					$ws_xml = $this->read_zip_entry_guarded( $zip, $rel_targets[ $rid ], false, $total_xml_bytes );
 					if ( '' === $ws_xml ) {
 						continue;
 					}
@@ -1229,7 +1453,12 @@ class Kiseki_Relation_Rest_Controller {
 		}
 	}
 
-	private function read_zip_entry_guarded( ZipArchive $zip, string $entry_name, bool $required ): string {
+	private function read_zip_entry_guarded(
+		ZipArchive $zip,
+		string $entry_name,
+		bool $required,
+		int &$cumulative_bytes = 0
+	): string {
 		$idx = $zip->locateName( $entry_name );
 		if ( false === $idx ) {
 			if ( $required ) {
@@ -1238,19 +1467,30 @@ class Kiseki_Relation_Rest_Controller {
 			return '';
 		}
 		$stat = $zip->statIndex( $idx );
-		if ( is_array( $stat ) && isset( $stat['size'] ) && (int) $stat['size'] > 32 * 1024 * 1024 ) {
+		$size = ( is_array( $stat ) && isset( $stat['size'] ) ) ? (int) $stat['size'] : 0;
+		if ( $size > 32 * 1024 * 1024 ) {
 			throw new InvalidArgumentException( '.xlsx 内部 XML 体积异常超限：' . $entry_name );
 		}
+		if ( $cumulative_bytes + $size > 64 * 1024 * 1024 ) {
+			throw new InvalidArgumentException( '.xlsx 解压后 XML 总体积超过 64MB 安全上限。' );
+		}
 		$raw = $zip->getFromIndex( $idx );
-		return is_string( $raw ) ? $raw : '';
+		if ( ! is_string( $raw ) ) {
+			return '';
+		}
+		$cumulative_bytes += strlen( $raw );
+		if ( $cumulative_bytes > 64 * 1024 * 1024 ) {
+			throw new InvalidArgumentException( '.xlsx 解压后 XML 总体积超过 64MB 安全上限。' );
+		}
+		return $raw;
 	}
 
 	private function parse_xml_safe( string $xml, string $label ): SimpleXMLElement {
 		$prev = libxml_use_internal_errors( true );
 		try {
-			// Reject DOCTYPE declarations defensively against XXE / billion-laughs
-			if ( preg_match( '/<!DOCTYPE/i', substr( $xml, 0, 4096 ) ) ) {
-				throw new InvalidArgumentException( '.xlsx XML 包含禁止的 DOCTYPE 声明：' . $label );
+			// Reject DOCTYPE / ENTITY declarations across the entire XML payload against XXE / billion-laughs
+			if ( preg_match( '/<!(?:DOCTYPE|ENTITY)\b/i', $xml ) ) {
+				throw new InvalidArgumentException( '.xlsx XML 包含禁止的 DOCTYPE/ENTITY 声明：' . $label );
 			}
 			$el = new SimpleXMLElement( $xml, LIBXML_NONET | LIBXML_COMPACT );
 			return $el;

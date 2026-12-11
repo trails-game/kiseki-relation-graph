@@ -40,9 +40,14 @@ jobs:
       - name: Build WordPress plugin & standalone web bundles
         run: |
           TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          if [ "${PKG_VER}" != "${TAG_VER}" ]; then
+            echo "ERROR: package.json version (${PKG_VER}) does not match release tag (${TAG_VER})" >&2
+            exit 1
+          fi
           npm run build
           npm run build:wp
-          python3 tools/package_plugin.py --stamp-version "${TAG_VER}" --expect-version "${TAG_VER}"
+          python3 tools/package_plugin.py --expect-version "${TAG_VER}"
           (cd dist && zip -qr -9 ../kiseki-relation-web-dist.zip .)
           sha256sum kiseki-relation-graph.zip kiseki-relation-web-dist.zip > SHA256SUMS.txt
 

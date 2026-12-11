@@ -124,13 +124,26 @@ export const QuickEditModal: React.FC<QuickEditModalProps> = ({
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="quick-edit-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="quick-edit-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="关系快捷维护本地预览沙盒"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="modal-header">
           <div>
-            <h3>WordPress 插件后台 · 关系快捷维护预览</h3>
-            <p>无需编辑 Excel 或重跑脚本：在后台工作台或角色文章页即可秒级录入并自动生成静态缓存。</p>
+            <h3>本地预览沙盒 · 关系快捷维护体验</h3>
+            <p>
+              当前为本地浏览器内存预览（不会保存至服务器）；WordPress 站点编辑与管理员请在后台工作台或词条页执行真实发布。
+            </p>
           </div>
-          <button type="button" className="clear-icon-btn" onClick={onClose}>
+          <button
+            type="button"
+            className="clear-icon-btn"
+            aria-label="关闭弹窗"
+            onClick={onClose}
+          >
             <X size={18} />
           </button>
         </div>

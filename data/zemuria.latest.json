@@ -71,7 +71,7 @@
       "nameEn": "Arteria",
       "defaultTitle": "七耀教会总本山所在圣国",
       "wpPostId": 9517,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Arteria-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Arteria-549x549.png",
       "wikiUrl": "https://trails-game.com/region/arteria/"
     },
     {
@@ -87,7 +87,7 @@
       "nameEn": "Crossbell State",
       "defaultTitle": "大陆贸易金融自治州",
       "wpPostId": 8608,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8111-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8111-768x768.webp",
       "wikiUrl": "https://trails-game.com/region/crossbell/",
       "aliases": [
         "克洛斯贝尔独立州",
@@ -106,7 +106,7 @@
       "nameEn": "Liberl Kingdom",
       "defaultTitle": "大陆西南部导力王国",
       "wpPostId": 8605,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8109-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8109-768x768.webp",
       "wikiUrl": "https://trails-game.com/region/liberl/"
     },
     {
@@ -123,7 +123,7 @@
       "nameEn": "Calvard Republic",
       "defaultTitle": "塞姆利亚中西部多民族民主大国",
       "wpPostId": 8599,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8108-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8108-768x768.webp",
       "wikiUrl": "https://trails-game.com/region/calvard/"
     },
     {
@@ -138,7 +138,7 @@
       "nameEn": "Erebonian Empire",
       "defaultTitle": "大陆西部传统军事大国",
       "wpPostId": 8241,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8107-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8107-768x768.webp",
       "wikiUrl": "https://trails-game.com/region/erebonia/"
     },
     {
@@ -155,7 +155,7 @@
       "nameEn": "Ored State",
       "defaultTitle": "高科技警备与疗养自治州",
       "wpPostId": 52909,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2024/06/ored1-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2024/06/ored1-768x432.webp",
       "wikiUrl": "https://trails-game.com/region/ored/"
     },
     {
@@ -171,7 +171,7 @@
       "nameEn": "Principality of Elsaim",
       "defaultTitle": "大陆中东部传统富庶公国",
       "wpPostId": 39865,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/エルザイム公国-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/エルザイム公国.png",
       "wikiUrl": "https://trails-game.com/region/elsaim/"
     },
     {
@@ -186,7 +186,7 @@
       "nameEn": "North Ambria",
       "defaultTitle": "旧诺森比亚大公国 · 盐之桩灾变后改组自治州",
       "wpPostId": 8601,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8112-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8112-768x768.webp",
       "wikiUrl": "https://trails-game.com/region/northambria/",
       "aliases": [
         "诺森比亚",
@@ -207,7 +207,7 @@
       "nameEn": "Principality of Remiferia",
       "defaultTitle": "北方医疗先进公国",
       "wpPostId": 8603,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8110-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/pres8110-768x768.webp",
       "wikiUrl": "https://trails-game.com/region/remiferia/"
     },
     {
@@ -225,7 +225,7 @@
       "nationId": "calvard",
       "defaultTitle": "共和国中央情报省",
       "wpPostId": 30985,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/07/cid-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/07/cid.png",
       "wikiUrl": "https://trails-game.com/org/cid/",
       "aliases": [
         "中央情报省",
@@ -246,7 +246,7 @@
       "nameEn": "Dg Cult",
       "defaultTitle": "昔日覆灭的狂信邪教余孽渊源",
       "wpPostId": 13118,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/DG1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/DG1-302x302.png",
       "wikiUrl": "https://trails-game.com/org/dg-cult/",
       "aliases": [
         "教团"
@@ -387,7 +387,7 @@
       "nationId": "arteria",
       "defaultTitle": "信仰空之女神的国际宗教组织",
       "wpPostId": 12603,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Septian_Church-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Septian_Church.png",
       "wikiUrl": "https://trails-game.com/org/septian-church/",
       "aliases": [
         "教会"
@@ -408,7 +408,7 @@
       "nationId": "calvard",
       "defaultTitle": "导力重工与高科技产业巨头",
       "wpPostId": 24936,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/verne-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/verne.png",
       "wikiUrl": "https://trails-game.com/org/verne/",
       "aliases": [
         "维尔纳企业",
@@ -430,7 +430,7 @@
       "nationId": "calvard",
       "defaultTitle": "伊帝斯旧市街 · 地下万事屋",
       "wpPostId": 20969,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/spriggan-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/spriggan.png",
       "wikiUrl": "https://trails-game.com/org/spriggan/",
       "aliases": [
         "地下万事屋",
@@ -453,7 +453,7 @@
       "nameEn": "Aramis High School",
       "nationId": "calvard",
       "defaultTitle": "共和国历史第一名校",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/aramisu_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/aramisu_kuro2_avatar.png",
       "aliases": [
         "亚拉密斯",
         "Aramis"
@@ -475,7 +475,7 @@
       "defaultGroupId": "septian-church",
       "defaultTitle": "七耀教会典礼省下属秘密僧兵部队",
       "wpPostId": 47399,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/僧兵厅-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/僧兵厅.png",
       "wikiUrl": "https://trails-game.com/org/papal-guard/",
       "aliases": [
         "法典国僧兵厅",
@@ -517,7 +517,7 @@
       "nameEn": "Crossbell Police Department",
       "nationId": "crossbell",
       "wpPostId": 12979,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Crossbell_State_Police_Department-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Crossbell_State_Police_Department-300x289.png",
       "wikiUrl": "https://trails-game.com/org/crossbell-police-department/"
     },
     {
@@ -585,7 +585,7 @@
       "nameEn": "Hamel",
       "nationId": "erebonia",
       "wpPostId": 7923,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/Hamel-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/03/Hamel-400x400.webp",
       "wikiUrl": "https://trails-game.com/region/hamel/"
     },
     {
@@ -605,7 +605,7 @@
       "nameEn": "Ouroboros",
       "defaultTitle": "推进永劫回归计划的神秘结社",
       "wpPostId": 12788,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/uroboros-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/uroboros.png",
       "wikiUrl": "https://trails-game.com/org/ouroboros/",
       "aliases": [
         "结社",
@@ -755,7 +755,7 @@
       "nationId": "elsaim",
       "defaultTitle": "中东高阶传统猎兵团",
       "wpPostId": 39445,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/jager-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/jager.png",
       "wikiUrl": "https://trails-game.com/org/khurga-warriors-clan/",
       "aliases": [
         "库鲁格",
@@ -777,7 +777,7 @@
       "nationId": "calvard",
       "defaultTitle": "神秘暗杀组织",
       "wpPostId": 39914,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/庭园-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/庭园.png",
       "wikiUrl": "https://trails-game.com/org/garden/",
       "aliases": [
         "Garden",
@@ -887,7 +887,7 @@
       "nationId": "calvard",
       "defaultTitle": "东方最强隐密武士猎兵众",
       "wpPostId": 30990,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/07/ikaruga-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/07/ikaruga.png",
       "wikiUrl": "https://trails-game.com/org/ikaruga/",
       "aliases": [
         "猎兵团斑鸠",
@@ -961,7 +961,7 @@
       "defaultGroupId": "septian-church",
       "defaultTitle": "七耀教会封圣省守护骑士团",
       "wpPostId": 12781,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Gralsritter-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Gralsritter.png",
       "wikiUrl": "https://trails-game.com/org/gralsritter/",
       "aliases": [
         "守护骑士"
@@ -1020,7 +1020,7 @@
       "defaultGroupId": "cid",
       "defaultTitle": "共和国CID直属精锐谍报特务部队",
       "wpPostId": 12944,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Hercules-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Hercules.png",
       "wikiUrl": "https://trails-game.com/org/hercules/",
       "aliases": [
         "海格力士",
@@ -1075,7 +1075,7 @@
       "nameEn": "Bracer",
       "defaultTitle": "守护平民安全的国际民间组织",
       "wpPostId": 12623,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/bracers-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/bracers.png",
       "wikiUrl": "https://trails-game.com/org/bracer/",
       "aliases": [
         "游击士",
@@ -1117,7 +1117,7 @@
       "nameEn": "Epstein",
       "defaultTitle": "导力网络与研究最高财团",
       "wpPostId": 12913,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Epstein_Foundation_Logo-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Epstein_Foundation_Logo-489x489.jpg",
       "wikiUrl": "https://trails-game.com/org/epstein/",
       "aliases": [
         "财团"
@@ -1331,7 +1331,7 @@
       "nameEn": "Nord",
       "nationId": "erebonia",
       "wpPostId": 8596,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/05/nord-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/05/nord-768x544.webp",
       "wikiUrl": "https://trails-game.com/region/nord/"
     },
     {
@@ -1438,7 +1438,7 @@
       "nationId": "elsaim",
       "defaultTitle": "中东精锐猎兵团",
       "wpPostId": 39446,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/EISENSCHILD-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/EISENSCHILD.png",
       "wikiUrl": "https://trails-game.com/org/aisenshield/",
       "aliases": [
         "猎兵团铁盾",
@@ -1457,7 +1457,7 @@
       "nameEn": "Ironblood",
       "nationId": "erebonia",
       "wpPostId": 12886,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/erebonia-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/erebonia.png",
       "wikiUrl": "https://trails-game.com/org/ironblood/"
     },
     {
@@ -1473,7 +1473,7 @@
       "nationId": "calvard",
       "defaultTitle": "以「恐惧」支配一切的黑帮",
       "wpPostId": 39927,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/A-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/A.png",
       "wikiUrl": "https://trails-game.com/org/almata/",
       "aliases": [
         "黑帮阿玛塔",
@@ -1551,7 +1551,7 @@
       "nationId": "ored",
       "defaultTitle": "尖端综合警备保障PMC",
       "wpPostId": 24929,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/marduk-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/marduk.png",
       "wikiUrl": "https://trails-game.com/org/marduk/",
       "aliases": [
         "马尔铎克",
@@ -1617,7 +1617,7 @@
       "nationId": "calvard",
       "defaultTitle": "东方人街最大商业辛迪加",
       "wpPostId": 12950,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/heiyue-logo-150x150.webp",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/heiyue-logo-768x768.webp",
       "wikiUrl": "https://trails-game.com/org/heiyue/",
       "aliases": [
         "黑月贸易公司",
@@ -1818,7 +1818,7 @@
       "nameEn": "Four Great Houses",
       "nationId": "erebonia",
       "wpPostId": 16216,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/cayenne-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/cayenne.png",
       "wikiUrl": "https://trails-game.com/org/four-great-houses/"
     },
     {
@@ -1890,7 +1890,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "nord",
       "wpPostId": 10176,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/07/wurzel_sen1_sen2-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/07/wurzel_sen1_sen2-768x768.png",
       "wikiUrl": "https://trails-game.com/character/worzel-family/"
     },
     {
@@ -2271,7 +2271,7 @@
       "defaultGroupId": "muckraker-magazine",
       "defaultTitle": "《扒粪者》独立情报记者",
       "wpPostId": 37492,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/dingo_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/dingo_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/dingo/",
       "aliases": [
         "丁格",
@@ -2311,7 +2311,7 @@
       "nationId": "liberl",
       "defaultGroupId": "russell-family",
       "wpPostId": 20731,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/丹-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/丹.png",
       "wikiUrl": "https://trails-game.com/character/dan-russell/"
     },
     {
@@ -2358,7 +2358,7 @@
       "defaultGroupId": "ouroboros",
       "defaultTitle": "结社执行者No.XVIII《言灵师》",
       "wpPostId": 53783,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_ulrica-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_ulrica.png",
       "wikiUrl": "https://trails-game.com/character/ulrica/",
       "aliases": [
         "言灵师",
@@ -2386,7 +2386,7 @@
       "nameEn": "Josette Capua",
       "nationId": "liberl",
       "wpPostId": 2462,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/乔斯特-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/乔斯特.png",
       "wikiUrl": "https://trails-game.com/character/josette-capua/"
     },
     {
@@ -2402,7 +2402,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 6489,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_596-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_596.jpg",
       "wikiUrl": "https://trails-game.com/character/george-nome/"
     },
     {
@@ -2419,7 +2419,7 @@
       "nameEn": "Yun Ka Fai",
       "defaultGroupId": "eight-leaves-one-blade",
       "wpPostId": 10178,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/yun-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/yun.png",
       "wikiUrl": "https://trails-game.com/character/yun-ka-fai/",
       "arcOverrides": {
         "kai": {
@@ -2453,7 +2453,7 @@
       "defaultGroupId": "heiyue",
       "defaultTitle": "煌都卢家千金（亚伦青梅竹马）",
       "wpPostId": 37521,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ashen_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ashen_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/ashen-lu/",
       "aliases": [
         "亚仙"
@@ -2487,7 +2487,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "《煌都麒麟儿》 · 大君转生",
       "wpPostId": 20895,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/aaron-1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/aaron-1.png",
       "wikiUrl": "https://trails-game.com/character/aaron-wei/",
       "aliases": [
         "亚伦",
@@ -2528,7 +2528,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "new-class-vii",
       "wpPostId": 4623,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/ash-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/ash.jpg",
       "wikiUrl": "https://trails-game.com/character/ash-carbide/"
     },
     {
@@ -2544,7 +2544,7 @@
       "nationId": "liberl",
       "defaultGroupId": "eight-leaves-one-blade",
       "wpPostId": 2471,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/理查德-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/理查德.png",
       "wikiUrl": "https://trails-game.com/character/alan-richard/"
     },
     {
@@ -2573,7 +2573,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "crossbell-police-department",
       "wpPostId": 4556,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Dudley-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Dudley.png",
       "wikiUrl": "https://trails-game.com/character/alex-dudley/"
     },
     {
@@ -2590,7 +2590,7 @@
       "defaultGroupId": "almata",
       "defaultTitle": "《阿玛塔》干部（前诺森比亚大公近卫）",
       "wpPostId": 37931,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/alexandre_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/alexandre_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/alexandre/",
       "aliases": [
         "亚历山卓"
@@ -2621,7 +2621,7 @@
       "nationId": "liberl",
       "defaultGroupId": "bracer-guild-liberl",
       "wpPostId": 2434,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/anelace-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/anelace.png",
       "wikiUrl": "https://trails-game.com/character/anelace-elfead/"
     },
     {
@@ -2640,7 +2640,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "亚拉密斯一年级生 · 事务所助手",
       "wpPostId": 20885,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/agnes-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/agnes.png",
       "wikiUrl": "https://trails-game.com/character/agnes-claudel/",
       "aliases": [
         "亚妮艾丝",
@@ -2686,7 +2686,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "new-class-vii",
       "wpPostId": 4558,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/altina-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/altina.jpg",
       "wikiUrl": "https://trails-game.com/character/altina-orion/",
       "arcOverrides": {
         "kai": {
@@ -2712,7 +2712,7 @@
       "defaultGroupId": "aramis-high-school",
       "defaultTitle": "亚拉密斯学生会会计（暗恋亚妮艾丝）",
       "wpPostId": 37502,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/albert_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/albert_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/albert/",
       "aliases": [
         "亚尔贝尔"
@@ -2747,7 +2747,7 @@
       ],
       "bio": "塞姆利亚大陆词条：亚格里昂。",
       "nameEn": "Argreion",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_618-150x150.jpg"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_618.jpg"
     },
     {
       "id": "alisa-reinford",
@@ -2762,7 +2762,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "reinford-group",
       "wpPostId": 4554,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_570-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_570.jpg",
       "wikiUrl": "https://trails-game.com/character/alisa-reinford/"
     },
     {
@@ -2779,7 +2779,7 @@
       "defaultGroupId": "garden",
       "defaultTitle": "《铁锈庭园》管理人《鏖杀》 · 阿玛塔协力者",
       "wpPostId": 37937,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/arioch_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/arioch_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/arioch/",
       "aliases": [
         "亚里欧契",
@@ -2819,7 +2819,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "eight-leaves-one-blade",
       "wpPostId": 4585,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/09/iconArios-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/09/iconArios.jpg",
       "wikiUrl": "https://trails-game.com/character/arios-maclaine/",
       "arcOverrides": {
         "sen": {
@@ -2840,7 +2840,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "macdowell-family",
       "wpPostId": 9894,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/henry-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/henry.png",
       "wikiUrl": "https://trails-game.com/character/henry-macdowell/"
     },
     {
@@ -2856,7 +2856,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 7153,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/海因里希-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/海因里希-768x768.png",
       "wikiUrl": "https://trails-game.com/character/heinrich/"
     },
     {
@@ -2870,7 +2870,7 @@
       "bio": "塞姆利亚大陆词条：伊修麦格。",
       "nameEn": "Ishmelga",
       "nationId": "erebonia",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_619-150x150.jpg"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_619.jpg"
     },
     {
       "id": "ixs",
@@ -2887,7 +2887,7 @@
       "defaultGroupId": "garden",
       "defaultTitle": "《洸弹》双子暗杀者 · 结社新晋执行者No.XX-a",
       "wpPostId": 47259,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/09/ixs-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/09/ixs.png",
       "wikiUrl": "https://trails-game.com/character/ixs/",
       "aliases": [
         "洸弹",
@@ -2942,7 +2942,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "reinford-group",
       "wpPostId": 10112,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_572-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_572.jpg",
       "wikiUrl": "https://trails-game.com/character/irina-reinford/"
     },
     {
@@ -2958,7 +2958,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "hexen-clan",
       "wpPostId": 44444,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/isola-150x150.png?ver=1",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/isola.png?ver=1",
       "wikiUrl": "https://trails-game.com/character/isola-millstein/"
     },
     {
@@ -2975,7 +2975,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "arc-en-ciel",
       "wpPostId": 4602,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Ilya-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Ilya.png",
       "wikiUrl": "https://trails-game.com/character/ilya-platiere/"
     },
     {
@@ -2991,7 +2991,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 44452,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/isara-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/isara.png",
       "wikiUrl": "https://trails-game.com/character/isara-irving/"
     },
     {
@@ -3008,7 +3008,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "arc-en-ciel",
       "wpPostId": 9904,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/sully-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/sully.png",
       "wikiUrl": "https://trails-game.com/character/sully-atraid/"
     },
     {
@@ -3043,7 +3043,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "imperial-liberation-front",
       "wpPostId": 4646,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_602-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_602.jpg",
       "wikiUrl": "https://trails-game.com/character/crow-armbrust/",
       "arcOverrides": {
         "kai": {
@@ -3107,7 +3107,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "ironblood",
       "wpPostId": 4644,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_604-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_604.jpg",
       "wikiUrl": "https://trails-game.com/character/claire-rieveldt/"
     },
     {
@@ -3123,7 +3123,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ii",
       "wpPostId": 6300,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Lambert_Mach-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Lambert_Mach-768x768.png",
       "wikiUrl": "https://trails-game.com/character/lambert/"
     },
     {
@@ -3140,7 +3140,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "special-support-section",
       "wpPostId": 3262,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/randy-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/randy.jpg",
       "wikiUrl": "https://trails-game.com/character/randy-orlando/"
     },
     {
@@ -3156,7 +3156,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ix",
       "wpPostId": 10231,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kairi-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kairi.jpg",
       "wikiUrl": "https://trails-game.com/character/kairi/"
     },
     {
@@ -3174,7 +3174,7 @@
       "nationId": "arteria",
       "defaultGroupId": "gralsritter",
       "wpPostId": 9946,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ficon2023_043_kevin-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ficon2023_043_kevin.png",
       "wikiUrl": "https://trails-game.com/character/kevin/",
       "arcOverrides": {
         "kai": {
@@ -3204,7 +3204,7 @@
       "bio": "鲁巴彻商会干部，前猎兵团《西风旅团》副长",
       "nameEn": "Garcia Rossi",
       "wpPostId": 4651,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/garcia-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/garcia.png",
       "wikiUrl": "https://trails-game.com/character/garcia-rossi/",
       "arcOverrides": {
         "zero_ao": {
@@ -3225,7 +3225,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-vii",
       "wpPostId": 6125,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_579-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_579.jpg",
       "wikiUrl": "https://trails-game.com/character/laura-s-arseid/"
     },
     {
@@ -3240,7 +3240,7 @@
       "nameEn": "Carl Regnitz",
       "nationId": "erebonia",
       "wpPostId": 10114,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Carl-Regnitz-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Carl-Regnitz-768x768.png",
       "wikiUrl": "https://trails-game.com/character/carl-regnitz/"
     },
     {
@@ -3259,7 +3259,7 @@
       "defaultGroupId": "marduk",
       "defaultTitle": "马尔铎克警备主任 · 《灼飙》 · 菲莉兄长",
       "wpPostId": 37552,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/07/kasim-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/07/kasim.png",
       "wikiUrl": "https://trails-game.com/character/kasim-al-fayd/",
       "aliases": [
         "卡希姆",
@@ -3316,7 +3316,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "巴泽尔天才导力学者 · 事务所助手",
       "wpPostId": 24942,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/quatre-1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/quatre-1.png",
       "wikiUrl": "https://trails-game.com/character/quatre-salision/",
       "aliases": [
         "卡特尔",
@@ -3364,7 +3364,7 @@
       "nationId": "calvard",
       "defaultTitle": "共和国总统府／CID年轻少尉",
       "wpPostId": 29346,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kaela-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kaela.png",
       "wikiUrl": "https://trails-game.com/character/kaela/",
       "aliases": [
         "卡艾拉少尉"
@@ -3414,7 +3414,7 @@
       "bio": "塞姆利亚大陆词条：卡莎·奥斯本。",
       "nationId": "erebonia",
       "defaultGroupId": "osborne-family",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kasia-150x150.png"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kasia.png"
     },
     {
       "id": "karin-astray",
@@ -3442,7 +3442,7 @@
       "nationId": "liberl",
       "defaultGroupId": "bright-family",
       "wpPostId": 2690,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_622-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_622.jpg",
       "wikiUrl": "https://trails-game.com/character/cassius-bright/",
       "arcOverrides": {
         "sen": {
@@ -3466,7 +3466,7 @@
       "defaultGroupId": "cid",
       "defaultTitle": "CID统合分析室辅佐官",
       "wpPostId": 29465,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/kincaid-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/kincaid.png",
       "wikiUrl": "https://trails-game.com/character/rene-kincaid/",
       "aliases": [
         "金凯德",
@@ -3507,7 +3507,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "ironblood",
       "wpPostId": 10110,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_583-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_583.jpg",
       "wikiUrl": "https://trails-game.com/character/rufus-albarea/",
       "arcOverrides": {
         "kai": {
@@ -3543,7 +3543,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "reinford-family",
       "wpPostId": 44462,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/guen-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/guen.png",
       "wikiUrl": "https://trails-game.com/character/gwyn-reinford/"
     },
     {
@@ -3559,7 +3559,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-viii",
       "wpPostId": 10225,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_560-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_560.jpg",
       "wikiUrl": "https://trails-game.com/character/gustaf/"
     },
     {
@@ -3575,7 +3575,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ix",
       "wpPostId": 10244,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/stark-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/stark.png",
       "wikiUrl": "https://trails-game.com/character/stark/"
     },
     {
@@ -3609,7 +3609,7 @@
       "nameEn": "Giliath Osborne",
       "nationId": "erebonia",
       "wpPostId": 6142,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_603-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_603.jpg",
       "wikiUrl": "https://trails-game.com/character/giliath-osborne/",
       "arcOverrides": {
         "sora": {
@@ -3636,7 +3636,7 @@
       "nationId": "elsaim",
       "defaultTitle": "艾尔萨姆公国公女 · 歇里德公太子之妹",
       "wpPostId": 47276,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/zita_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/zita_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/zita-asverl/",
       "aliases": [
         "吉塔公女",
@@ -3678,7 +3678,7 @@
       ],
       "bio": "塞姆利亚大陆词条：咪西。",
       "nationId": "crossbell",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/micey_kuro_avatar-150x150.png"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/micey_kuro_avatar.png"
     },
     {
       "id": "hassan-al-fayed",
@@ -3694,7 +3694,7 @@
       "nationId": "elsaim",
       "defaultGroupId": "khurga-warriors-clan",
       "defaultTitle": "库鲁格战士团副首领 · 卡希姆与菲莉之父",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/hasan_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/hasan_kuro_avatar.png",
       "aliases": [
         "哈桑",
         "哈桑副头目"
@@ -3735,7 +3735,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "杰克的王牌搭档",
       "wpPostId": 39815,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/halcoleman_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/halcoleman_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/hal-coleman/",
       "aliases": [
         "哈璐"
@@ -3766,7 +3766,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "hayworth-family",
       "wpPostId": 9970,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Harold-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Harold.png",
       "wikiUrl": "https://trails-game.com/character/harold-hayworth/"
     },
     {
@@ -3784,7 +3784,7 @@
       "nameEn": "Campanella",
       "defaultGroupId": "ouroboros",
       "wpPostId": 4599,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_597-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_597.jpg",
       "wikiUrl": "https://trails-game.com/character/campanella/",
       "arcOverrides": {
         "sora": {
@@ -3828,7 +3828,7 @@
       "defaultGroupId": "marduk",
       "defaultTitle": "马尔铎克公司总经理(GM)",
       "wpPostId": 37536,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gilliam_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gilliam_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/gilliam-thorndyke/",
       "aliases": [
         "森戴克GM",
@@ -3868,7 +3868,7 @@
       "nationId": "liberl",
       "defaultGroupId": "ouroboros",
       "wpPostId": 2685,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/gilbert-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/gilbert.png",
       "wikiUrl": "https://trails-game.com/character/gilbert-stein/"
     },
     {
@@ -3887,7 +3887,7 @@
       "defaultGroupId": "heiyue",
       "defaultTitle": "黑月笔头长老",
       "wpPostId": 39871,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gien_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gien_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/gien-lu/",
       "aliases": [
         "基恩长老"
@@ -3918,7 +3918,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ix",
       "wpPostId": 10235,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/tachiana-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/tachiana.jpg",
       "wikiUrl": "https://trails-game.com/character/tatiana/"
     },
     {
@@ -3937,7 +3937,7 @@
       "defaultGroupId": "gralsritter",
       "defaultTitle": "星杯骑士团第四位《绯红》",
       "wpPostId": 39796,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/celis-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/celis.png",
       "wikiUrl": "https://trails-game.com/character/celis-ortesia/",
       "aliases": [
         "塞莉丝"
@@ -3983,7 +3983,7 @@
       "defaultGroupId": "vegas-film",
       "defaultTitle": "传奇大女优 · 初代《幻夜之猫》 · 茱迪丝外婆",
       "wpPostId": 46961,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/dominique_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/dominique_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/dominique-ranster/",
       "aliases": [
         "多明尼克"
@@ -4022,7 +4022,7 @@
       "defaultGroupId": "basel-institute-of-science",
       "defaultTitle": "巴泽尔禁忌反应兵器研究者",
       "wpPostId": 43969,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/david_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/david_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/david-callaghan/",
       "aliases": [
         "凯拉罕教授"
@@ -4053,7 +4053,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 7151,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Neithardt_Sen-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Neithardt_Sen-768x768.png",
       "wikiUrl": "https://trails-game.com/character/neithardt/"
     },
     {
@@ -4072,7 +4072,7 @@
       "defaultGroupId": "capital-police",
       "defaultTitle": "首都警察热血年轻搜查官",
       "wpPostId": 43902,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/nate_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/nate_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/nate/",
       "aliases": [
         "奈特"
@@ -4104,7 +4104,7 @@
       "nameEn": "Olivert Reiser Arnor",
       "nationId": "erebonia",
       "wpPostId": 2442,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_517-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_517.jpg",
       "wikiUrl": "https://trails-game.com/character/olivert-reiser-arnor/",
       "arcOverrides": {
         "sen": {
@@ -4123,7 +4123,7 @@
       "bio": "塞姆利亚大陆词条：奥尔迪涅。",
       "nameEn": "Ordine",
       "nationId": "erebonia",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_615-150x150.jpg"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_615.jpg"
     },
     {
       "id": "olaf-craig",
@@ -4138,7 +4138,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "4th-armored-division",
       "wpPostId": 10136,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/红发克雷格-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/红发克雷格.png",
       "wikiUrl": "https://trails-game.com/character/olaf-craig/"
     },
     {
@@ -4155,7 +4155,7 @@
       "defaultGroupId": "garden",
       "defaultTitle": "《黄金庭园》管理人 · 《阿玛塔》协力者",
       "wpPostId": 37943,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/olympia_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/olympia_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/olympia/",
       "aliases": [
         "奥林匹亚"
@@ -4193,7 +4193,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "vander-family",
       "wpPostId": 4614,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/风御前-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/风御前.png",
       "wikiUrl": "https://trails-game.com/character/aurier-vander/"
     },
     {
@@ -4209,7 +4209,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 6148,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_613-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_613.jpg",
       "wikiUrl": "https://trails-game.com/character/aurelia-le-guin/"
     },
     {
@@ -4227,7 +4227,7 @@
       "defaultGroupId": "aramis-high-school",
       "defaultTitle": "亚拉密斯学生会书记（亚妮艾丝挚友）",
       "wpPostId": 37510,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/odette_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/odette_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/odette/",
       "aliases": [
         "奥黛特"
@@ -4258,7 +4258,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 4570,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/musse-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/musse.jpg",
       "wikiUrl": "https://trails-game.com/character/musse-egret/"
     },
     {
@@ -4277,7 +4277,7 @@
       "defaultGroupId": "reksel-agency",
       "defaultTitle": "新世代人气女演员 · 《终结之圣女》",
       "wpPostId": 38518,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/nina_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/nina_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/nina-fenly/",
       "aliases": [
         "妮娜",
@@ -4332,7 +4332,7 @@
       "bio": "塞姆利亚大陆词条：娜娜·克劳福德。",
       "nationId": "crossbell",
       "defaultGroupId": "crawford-family",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/nana-150x150.png"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/nana.png"
     },
     {
       "id": "naje-berca",
@@ -4348,7 +4348,7 @@
       "nationId": "elsaim",
       "defaultTitle": "歇里德公太子贴身女护卫",
       "wpPostId": 43923,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/naje_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/naje_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/naje-berca/",
       "aliases": [
         "娜洁"
@@ -4380,7 +4380,7 @@
       "nameEn": "Nadia Rayne",
       "nationId": "erebonia",
       "wpPostId": 4578,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/nadia-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/nadia.jpg",
       "wikiUrl": "https://trails-game.com/character/nadia-rayne/",
       "arcOverrides": {
         "kuro2": {
@@ -4422,7 +4422,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-v",
       "wpPostId": 6558,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/munk-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/munk.png",
       "wikiUrl": "https://trails-game.com/character/munk/"
     },
     {
@@ -4440,7 +4440,7 @@
       "defaultGroupId": "giscard-workshop",
       "defaultTitle": "巴泽尔职人派首席技术长",
       "wpPostId": 43955,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/giscard_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/giscard_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/giscard/",
       "aliases": [
         "季斯卡尔"
@@ -4470,7 +4470,7 @@
       "nameEn": "Anton",
       "nationId": "erebonia",
       "wpPostId": 2704,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/anton-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/06/anton-768x768.png",
       "wikiUrl": "https://trails-game.com/character/anton/"
     },
     {
@@ -4486,7 +4486,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "rogner-family",
       "wpPostId": 6248,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_540-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_540.jpg",
       "wikiUrl": "https://trails-game.com/character/angelica-rogner/"
     },
     {
@@ -4502,7 +4502,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-v",
       "wpPostId": 6537,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Paula-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Paula-768x768.png",
       "wikiUrl": "https://trails-game.com/character/paula/"
     },
     {
@@ -4518,7 +4518,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "arnor-imperial-family",
       "wpPostId": 10122,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Eugent_Reise_Arnor_III_Sen_III-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Eugent_Reise_Arnor_III_Sen_III-768x768.png",
       "wikiUrl": "https://trails-game.com/character/eugent-reise-arnor-iii/"
     },
     {
@@ -4534,7 +4534,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-vii",
       "wpPostId": 6232,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_580-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_580.jpg",
       "wikiUrl": "https://trails-game.com/character/jusis-albarea/"
     },
     {
@@ -4550,7 +4550,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-v",
       "wpPostId": 6524,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/尼古拉斯-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/尼古拉斯-768x768.png",
       "wikiUrl": "https://trails-game.com/character/nicholas/"
     },
     {
@@ -4582,7 +4582,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ii",
       "wpPostId": 6296,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/bridget-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/bridget.png",
       "wikiUrl": "https://trails-game.com/character/bridget/"
     },
     {
@@ -4629,7 +4629,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ix",
       "wpPostId": 10239,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/pablo-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/pablo.jpg",
       "wikiUrl": "https://trails-game.com/character/pablo/"
     },
     {
@@ -4683,7 +4683,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-viii",
       "wpPostId": 10219,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_562-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_562.jpg",
       "wikiUrl": "https://trails-game.com/character/sideny/"
     },
     {
@@ -4699,7 +4699,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "new-class-vii",
       "wpPostId": 4629,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/kurt-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/kurt.jpg",
       "wikiUrl": "https://trails-game.com/character/kurt-vander/"
     },
     {
@@ -4716,7 +4716,7 @@
       "defaultGroupId": "garden",
       "defaultTitle": "《庭园》残党统领 · 百年前革命思想家奥古斯特亡魂",
       "wpPostId": 47275,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/02/Garden-master_kuro2-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/02/Garden-master_kuro2-768x768.png",
       "wikiUrl": "https://trails-game.com/character/garden-master/",
       "aliases": [
         "奥古斯特",
@@ -4763,7 +4763,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-i",
       "wpPostId": 6302,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Friedel2-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Friedel2-768x768.png",
       "wikiUrl": "https://trails-game.com/character/friedel/"
     },
     {
@@ -4779,7 +4779,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-i",
       "wpPostId": 7173,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fritz-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fritz.png",
       "wikiUrl": "https://trails-game.com/character/fritz-geithner/"
     },
     {
@@ -4796,7 +4796,7 @@
       "nameEn": "F Novartis",
       "defaultGroupId": "ouroboros",
       "wpPostId": 4607,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/novartis-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/novartis.png",
       "wikiUrl": "https://trails-game.com/character/f-novartis/",
       "aliases": [
         "F·诺华提斯"
@@ -4822,7 +4822,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-viii",
       "wpPostId": 10223,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fredy-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fredy.jpg",
       "wikiUrl": "https://trails-game.com/character/freddy/"
     },
     {
@@ -4851,7 +4851,7 @@
       "nameEn": "Ennea",
       "defaultGroupId": "stahlritter",
       "wpPostId": 10172,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_524-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_524.jpg",
       "wikiUrl": "https://trails-game.com/character/ennea/"
     },
     {
@@ -4867,7 +4867,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "new-class-vii",
       "wpPostId": 4552,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/juna-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/juna.jpg",
       "wikiUrl": "https://trails-game.com/character/juna-crawford/"
     },
     {
@@ -4897,7 +4897,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 10196,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_611-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_611.jpg",
       "wikiUrl": "https://trails-game.com/character/towa-herschel/",
       "arcOverrides": {
         "kuro2": {
@@ -4939,7 +4939,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "bracer",
       "wpPostId": 6250,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/toval-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/toval.png",
       "wikiUrl": "https://trails-game.com/character/toval-randonneur/"
     },
     {
@@ -5014,7 +5014,7 @@
       "defaultGroupId": "basel-institute-of-science",
       "defaultTitle": "导力工学三高徒之一 · 巴泽尔理科大学名誉教授",
       "wpPostId": 37526,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/latoyahamilton_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/latoyahamilton_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/latoya-hamilton/",
       "aliases": [
         "汉弥尔顿博士"
@@ -5054,15 +5054,15 @@
       "nameEn": "Lapis Rosenberg",
       "nationId": "erebonia",
       "wpPostId": 4580,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lapis-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lapis.jpg",
       "wikiUrl": "https://trails-game.com/character/lapis-rosenberg/",
       "arcOverrides": {
         "sen": {
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lapis-150x150.jpg"
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lapis.jpg"
         },
         "kuro2": {
           "title": "罗赞贝尔克人偶 · 遭侵蚀夺走核心（终章支援空洞核心）",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/lapis_kuro2_avatar-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/lapis_kuro2_avatar.png",
           "importance": "core",
           "bio": "拥有自我意识与《极乐世界》模拟管理人格的罗赞贝尔克人偶。在共和国旅行途中遭庭园主人以第八创世夺走AI核心并篡改为《绯之阿尔缇菈》；获救复原后以灵子晶片体形态在终章《八重维度》担任范恩的空洞核心，并协助米拉贝尔修复《童话庭园》。",
           "primaryGroupId": "picnic-squad"
@@ -5070,7 +5070,7 @@
         "kai": {
           "displayName": "拉碧丝·罗赞贝尔克",
           "title": "极乐世界管理AI导力人偶 · 换装马尔铎克与约鲁古合制新型躯体",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/lapis_kuro2_avatar-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/lapis_kuro2_avatar.png",
           "importance": "supporting",
           "primaryGroupId": "picnic-squad"
         }
@@ -5114,7 +5114,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 6545,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/mint-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/mint.png",
       "wikiUrl": "https://trails-game.com/character/mint/",
       "arcOverrides": {
         "kai": {
@@ -5137,7 +5137,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-i",
       "wpPostId": 6294,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/vincent-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/vincent.png",
       "wikiUrl": "https://trails-game.com/character/vincent-florald/"
     },
     {
@@ -5153,7 +5153,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "gralsritter",
       "wpPostId": 10145,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/scarlet-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/scarlet.png",
       "wikiUrl": "https://trails-game.com/character/s/"
     },
     {
@@ -5170,7 +5170,7 @@
       "nameEn": "Swin Abel",
       "nationId": "erebonia",
       "wpPostId": 4573,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/swin-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/swin.jpg",
       "wikiUrl": "https://trails-game.com/character/swin-abel/",
       "arcOverrides": {
         "kuro2": {
@@ -5215,7 +5215,7 @@
       "defaultGroupId": "heiyue",
       "defaultTitle": "黑月兰波特支部少当家",
       "wpPostId": 39883,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/fanlu_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/fanlu_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/fan-lu/",
       "aliases": [
         "方"
@@ -5246,7 +5246,7 @@
       "nationId": "calvard",
       "defaultGroupId": "heiyue",
       "wpPostId": 9926,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Qin_Sen_III-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Qin_Sen_III-768x768.png",
       "wikiUrl": "https://trails-game.com/character/xin-lu/"
     },
     {
@@ -5262,7 +5262,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "arnor-imperial-family",
       "wpPostId": 10124,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Priscilla_Reise_Arnor_Sen_III-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Priscilla_Reise_Arnor_Sen_III-768x768.png",
       "wikiUrl": "https://trails-game.com/character/priscilla-reise-arnor/"
     },
     {
@@ -5277,7 +5277,7 @@
       "nameEn": "Jingo",
       "nationId": "crossbell",
       "wpPostId": 9982,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/jingo-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/jingo.png",
       "wikiUrl": "https://trails-game.com/character/jingo/"
     },
     {
@@ -5298,7 +5298,7 @@
       "defaultGroupId": "heiyue",
       "defaultTitle": "黑月干部《白兰龙》",
       "wpPostId": 4547,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/cao-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/cao.png",
       "wikiUrl": "https://trails-game.com/character/cao-lee/",
       "aliases": [
         "曹",
@@ -5357,7 +5357,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "stahlritter",
       "wpPostId": 4648,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_595-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_595.jpg",
       "wikiUrl": "https://trails-game.com/character/duvalie/",
       "arcOverrides": {
         "zero_ao": {
@@ -5381,7 +5381,7 @@
       "defaultGroupId": "basel-institute-of-science",
       "defaultTitle": "巴泽尔天体物理派权威教授",
       "wpPostId": 43964,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/yang_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/yang_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/young/",
       "aliases": [
         "库伦凯特教授"
@@ -5421,7 +5421,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "《赌博师杰克》传奇牌手与情报屋",
       "wpPostId": 39816,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/jack_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/jack_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/jack-trevor/",
       "aliases": [
         "杰克"
@@ -5453,7 +5453,7 @@
       "nationId": "elsaim",
       "defaultGroupId": "aisenshield",
       "defaultTitle": "猎兵团《铁盾》连队长",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/geraint_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/geraint_kuro_avatar.png",
       "aliases": [
         "杰兰特连队长"
       ],
@@ -5484,7 +5484,7 @@
       "defaultGroupId": "almata",
       "defaultTitle": "黑帮《阿玛塔》首领",
       "wpPostId": 37949,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gerard_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gerard_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/gerard-dantes/",
       "aliases": [
         "杰拉尔",
@@ -5516,7 +5516,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "zephyr",
       "wpPostId": 10149,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_586-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_586.jpg",
       "wikiUrl": "https://trails-game.com/character/jeno/"
     },
     {
@@ -5532,7 +5532,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "hayworth-family",
       "wpPostId": 9974,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Colin-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Colin.png",
       "wikiUrl": "https://trails-game.com/character/colin-hayworth/"
     },
     {
@@ -5564,7 +5564,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-iv",
       "wpPostId": 6550,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Colette-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Colette-768x768.png",
       "wikiUrl": "https://trails-game.com/character/colette/"
     },
     {
@@ -5582,7 +5582,7 @@
       "defaultGroupId": "hercules",
       "defaultTitle": "CID特务部队《海克力士》准尉 · 卡艾拉之弟",
       "wpPostId": 39830,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/cody_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/cody_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/cody-macmillan/",
       "aliases": [
         "柯迪准尉",
@@ -5622,7 +5622,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 15322,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_514-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_514.jpg",
       "wikiUrl": "https://trails-game.com/character/g-schmidt/",
       "aliases": [
         "G·施密特"
@@ -5641,7 +5641,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-v",
       "wpPostId": 6567,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/dorothee-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/dorothee.png",
       "wikiUrl": "https://trails-game.com/character/torres/"
     },
     {
@@ -5657,7 +5657,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ix",
       "wpPostId": 10229,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/sandy-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/sandy.jpg",
       "wikiUrl": "https://trails-game.com/character/sandy/"
     },
     {
@@ -5676,7 +5676,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "范恩赛法中的特殊空洞核心",
       "wpPostId": 38512,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/mare-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/mare.png",
       "wikiUrl": "https://trails-game.com/character/mare/",
       "aliases": [
         "Mare",
@@ -5710,7 +5710,7 @@
       "defaultGroupId": "almata",
       "defaultTitle": "《阿玛塔》干部 · 《荆棘庭园》管理人",
       "wpPostId": 37915,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/melchior_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/melchior_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/melchior/",
       "aliases": [
         "梅鲁奇欧"
@@ -5751,7 +5751,7 @@
       "defaultGroupId": "bistro-montmart",
       "defaultTitle": "波蕾特的活泼幼女",
       "wpPostId": 37487,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/yume_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/yume_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/yume/",
       "aliases": [
         "小梦"
@@ -5783,7 +5783,7 @@
       "nationId": "elsaim",
       "defaultTitle": "艾尔萨姆公国公太子",
       "wpPostId": 39849,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/sherid_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/sherid_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/sherid-asverl/",
       "aliases": [
         "歇里德",
@@ -5816,7 +5816,7 @@
       "defaultGroupId": "verne",
       "defaultTitle": "乌尔努公司前任执行董事长（CEO）",
       "wpPostId": 43977,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/bill_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/bill_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/bill-tausend/",
       "aliases": [
         "道森特",
@@ -5848,7 +5848,7 @@
       "nationId": "arteria",
       "defaultGroupId": "thors",
       "wpPostId": 7159,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/thomas-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/thomas.png",
       "wikiUrl": "https://trails-game.com/character/tomas/"
     },
     {
@@ -5879,7 +5879,7 @@
       "defaultGroupId": "bistro-montmart",
       "defaultTitle": "《蒙马特》店主 · 维克托之女",
       "wpPostId": 37482,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/paulette_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/paulette_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/paulette/",
       "aliases": [
         "波蕾特"
@@ -5910,7 +5910,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ii",
       "wpPostId": 6304,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/theresia-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/theresia.png",
       "wikiUrl": "https://trails-game.com/character/teresa/"
     },
     {
@@ -5926,7 +5926,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-viii",
       "wpPostId": 10214,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_558-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_558.jpg",
       "wikiUrl": "https://trails-game.com/character/jessica-schleiden/"
     },
     {
@@ -5945,7 +5945,7 @@
       "defaultGroupId": "calvard-government",
       "defaultTitle": "卡尔瓦德共和国第23任总统",
       "wpPostId": 37515,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/roy_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/roy_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/roy-gramheart/",
       "aliases": [
         "格兰哈特总统",
@@ -5987,7 +5987,7 @@
       "nationId": "calvard",
       "defaultTitle": "卡尔瓦德共和国前任总统",
       "wpPostId": 9918,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/サミュエル-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/02/サミュエル-768x768.png",
       "wikiUrl": "https://trails-game.com/character/samuel-rocksmith/",
       "aliases": [
         "萨缪尔·洛克史密斯",
@@ -6035,7 +6035,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-i",
       "wpPostId": 6274,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/patrick-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/patrick.png",
       "wikiUrl": "https://trails-game.com/character/patrick-t-hyarms/"
     },
     {
@@ -6062,7 +6062,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "mounted-lance",
       "wpPostId": 10132,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/wallace-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/wallace.png",
       "wikiUrl": "https://trails-game.com/character/wallace-bardias/"
     },
     {
@@ -6077,7 +6077,7 @@
       "nameEn": "Shizuku",
       "nationId": "crossbell",
       "wpPostId": 17366,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/sizuku-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/sizuku.png",
       "wikiUrl": "https://trails-game.com/character/shizuku/"
     },
     {
@@ -6091,7 +6091,7 @@
       "bio": "塞姆利亚大陆词条：爱丽尔·朗海姆。",
       "nationId": "erebonia",
       "defaultGroupId": "arnor-imperial-family",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ariel-150x150.png"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ariel.png"
     },
     {
       "id": "elise-schwarzer",
@@ -6106,7 +6106,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "saint-astraia",
       "wpPostId": 6152,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_610-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_610.jpg",
       "wikiUrl": "https://trails-game.com/character/elise-schwarzer/"
     },
     {
@@ -6123,7 +6123,7 @@
       "nationId": "arteria",
       "defaultGroupId": "gralsritter",
       "wpPostId": 20645,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/红曜石-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/红曜石.png",
       "wikiUrl": "https://trails-game.com/character/ein-selnate/"
     },
     {
@@ -6139,7 +6139,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-iv",
       "wpPostId": 6541,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/emily-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/emily.png",
       "wikiUrl": "https://trails-game.com/character/emily/"
     },
     {
@@ -6153,7 +6153,7 @@
       "bio": "塞姆利亚大陆词条：特奥·舒华泽。",
       "nationId": "erebonia",
       "defaultGroupId": "schwarzer_family",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/teo-150x150.png"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/teo.png"
     },
     {
       "id": "testa-rossa",
@@ -6166,7 +6166,7 @@
       "bio": "塞姆利亚大陆词条：特斯塔·罗莎。",
       "nameEn": "Testa-Rossa",
       "nationId": "erebonia",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_616-150x150.jpg"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_616.jpg"
     },
     {
       "id": "mary",
@@ -6181,7 +6181,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 7155,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/mary-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/mary.png",
       "wikiUrl": "https://trails-game.com/character/mary/"
     },
     {
@@ -6198,7 +6198,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "ouroboros",
       "wpPostId": 4477,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_593-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_593.jpg",
       "wikiUrl": "https://trails-game.com/character/mariabell-crois/"
     },
     {
@@ -6214,7 +6214,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "7th-armored-division",
       "wpPostId": 4616,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/matius-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/matius.png",
       "wikiUrl": "https://trails-game.com/character/matteus-vander/"
     },
     {
@@ -6230,7 +6230,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ii",
       "wpPostId": 6298,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/margarita-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/margarita.png",
       "wikiUrl": "https://trails-game.com/character/margarita-dresden/"
     },
     {
@@ -6249,7 +6249,7 @@
       "defaultGroupId": "tyrell-news",
       "defaultTitle": "泰雷尔通讯社新晋记者",
       "wpPostId": 39843,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/marielle_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/marielle_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/marielle-ayme/",
       "aliases": [
         "玛莉艾儿",
@@ -6281,7 +6281,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-viii",
       "wpPostId": 10221,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_563-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_563.jpg",
       "wikiUrl": "https://trails-game.com/character/maya/"
     },
     {
@@ -6298,7 +6298,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "special-support-section",
       "wpPostId": 4091,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_590-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_590.jpg",
       "wikiUrl": "https://trails-game.com/character/kea-bannings/",
       "arcOverrides": {
         "sen": {
@@ -6319,7 +6319,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "bracer-guild-crossbell",
       "wpPostId": 37603,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/lynn-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/lynn.png",
       "wikiUrl": "https://trails-game.com/character/lynn/"
     },
     {
@@ -6335,7 +6335,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 6529,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/linde-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/linde.png",
       "wikiUrl": "https://trails-game.com/character/linde/"
     },
     {
@@ -6350,7 +6350,7 @@
       "nameEn": "Celine",
       "nationId": "erebonia",
       "wpPostId": 10120,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_537-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_537.jpg",
       "wikiUrl": "https://trails-game.com/character/celine/"
     },
     {
@@ -6366,7 +6366,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "hyarms-family",
       "wpPostId": 7167,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/celestin-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/celestin.png",
       "wikiUrl": "https://trails-game.com/character/celestin/"
     },
     {
@@ -6380,7 +6380,7 @@
       "bio": "塞姆利亚大陆词条：瓦利玛。",
       "nameEn": "Valimar",
       "nationId": "erebonia",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_614-150x150.jpg"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_614.jpg"
     },
     {
       "id": "wazy-hemisphere",
@@ -6396,7 +6396,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "special-support-section",
       "wpPostId": 4539,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lazy-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lazy.jpg",
       "wikiUrl": "https://trails-game.com/character/wazy-hemisphere/",
       "arcOverrides": {
         "sen": {
@@ -6421,7 +6421,7 @@
       "defaultGroupId": "ouroboros",
       "defaultTitle": "结社执行者No.VIII《瘦狼》",
       "wpPostId": 20552,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/walter-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/walter.png",
       "wikiUrl": "https://trails-game.com/character/walter-kron/",
       "aliases": [
         "瓦鲁特",
@@ -6491,7 +6491,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ix",
       "wpPostId": 10237,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_557-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_557.jpg",
       "wikiUrl": "https://trails-game.com/character/valerie/"
     },
     {
@@ -6507,7 +6507,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "gralsritter",
       "wpPostId": 4632,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Wald-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Wald.png",
       "wikiUrl": "https://trails-game.com/character/wald-wales/"
     },
     {
@@ -6523,7 +6523,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "crossbell-police-department",
       "wpPostId": 9882,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/05/guy_ao-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/05/guy_ao-768x768.png",
       "wikiUrl": "https://trails-game.com/character/guy-bannings/"
     },
     {
@@ -6539,7 +6539,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-vii",
       "wpPostId": 6238,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_581-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_581.jpg",
       "wikiUrl": "https://trails-game.com/character/gaius-worzel/"
     },
     {
@@ -6555,7 +6555,7 @@
       "nationId": "northambria",
       "defaultGroupId": "ouroboros",
       "wpPostId": 20526,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/怀斯曼-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/怀斯曼.png",
       "wikiUrl": "https://trails-game.com/character/georg-weissmann/"
     },
     {
@@ -6573,13 +6573,13 @@
       "nameEn": "Grandmaster",
       "defaultGroupId": "ouroboros",
       "wpPostId": 10159,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_grandmaster-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_grandmaster.png",
       "wikiUrl": "https://trails-game.com/character/grandmaster/",
       "arcOverrides": {
         "kai": {
           "displayName": "盟主",
           "title": "结社《噬身之蛇》最高统帅 · 亲临《黑色庭园》约束第六柱守约",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_grandmaster-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_grandmaster.png",
           "importance": "core",
           "primaryGroupId": "ouroboros"
         }
@@ -6605,7 +6605,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 7161,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Beatrix_-_Active_Duty_Sen_III-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Beatrix_-_Active_Duty_Sen_III-768x768.png",
       "wikiUrl": "https://trails-game.com/character/beatrice/"
     },
     {
@@ -6622,7 +6622,7 @@
       "nameEn": "Klaudia Von Auslese",
       "nationId": "liberl",
       "wpPostId": 2453,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_621-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_621.jpg",
       "wikiUrl": "https://trails-game.com/character/klaudia-von-auslese/",
       "arcOverrides": {
         "zero_ao": {
@@ -6649,7 +6649,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "7th-armored-division",
       "wpPostId": 2468,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Mueller-Vander-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/Mueller-Vander.png",
       "wikiUrl": "https://trails-game.com/character/muller-vander/"
     },
     {
@@ -6668,7 +6668,7 @@
       "defaultGroupId": "marduk",
       "defaultTitle": "马尔铎克SC服务专员（莉婕特同僚）",
       "wpPostId": 46962,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/mirabel_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/mirabel_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/mirabel-aalton/",
       "aliases": [
         "米拉贝尔"
@@ -6723,7 +6723,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 10138,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_510-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_510.jpg",
       "wikiUrl": "https://trails-game.com/character/michael-irving/"
     },
     {
@@ -6739,7 +6739,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-vii",
       "wpPostId": 6246,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_536-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_536.jpg",
       "wikiUrl": "https://trails-game.com/character/millium-orion/"
     },
     {
@@ -6755,7 +6755,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "crossbell-guardian-force",
       "wpPostId": 4604,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/mireille-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/mireille.png",
       "wikiUrl": "https://trails-game.com/character/mireille/"
     },
     {
@@ -6771,7 +6771,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "crossbell-guardian-force",
       "wpPostId": 9890,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Sonya-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Sonya.png",
       "wikiUrl": "https://trails-game.com/character/sonya-baelz/"
     },
     {
@@ -6787,7 +6787,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "hayworth-family",
       "wpPostId": 9972,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Sophia-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Sophia.png",
       "wikiUrl": "https://trails-game.com/character/sophia-hayworth/"
     },
     {
@@ -6805,7 +6805,7 @@
       "nationId": "liberl",
       "defaultGroupId": "bracer",
       "wpPostId": 2420,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_607-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_607.jpg",
       "wikiUrl": "https://trails-game.com/character/joshua-bright/"
     },
     {
@@ -6823,7 +6823,7 @@
       "defaultGroupId": "garden",
       "defaultTitle": "《噬影》双子暗杀者 · 结社新晋执行者No.XX-b",
       "wpPostId": 47260,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/09/jolda-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/09/jolda.png",
       "wikiUrl": "https://trails-game.com/character/jolda/",
       "aliases": [
         "噬影",
@@ -6876,7 +6876,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "epstein",
       "wpPostId": 9952,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/jona-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/jona.png",
       "wikiUrl": "https://trails-game.com/character/jona-sacred/"
     },
     {
@@ -6893,7 +6893,7 @@
       "defaultGroupId": "garden",
       "defaultTitle": "《魔装鬼·佐尔格》专用绯红妖精型空洞核心",
       "wpPostId": 45627,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/altera-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/altera.png",
       "wikiUrl": "https://trails-game.com/character/altera/",
       "aliases": [
         "阿尔缇菈",
@@ -6933,7 +6933,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "arseid-school",
       "wpPostId": 10118,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_542-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_542.jpg",
       "wikiUrl": "https://trails-game.com/character/victor-s-arseid/"
     },
     {
@@ -6952,7 +6952,7 @@
       "defaultGroupId": "bistro-montmart",
       "defaultTitle": "《蒙马特》主厨兼房东大叔",
       "wpPostId": 43918,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/victor_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/victor_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/victor-kuro/",
       "aliases": [
         "维克托大叔"
@@ -6983,7 +6983,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-viii",
       "wpPostId": 10216,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_564-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_564.jpg",
       "wikiUrl": "https://trails-game.com/character/wayne/"
     },
     {
@@ -7000,7 +7000,7 @@
       "nationId": "liberl",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 2447,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_512-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_512.jpg",
       "wikiUrl": "https://trails-game.com/character/tita-russel/",
       "arcOverrides": {
         "sora": {
@@ -7029,7 +7029,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "special-support-section",
       "wpPostId": 3259,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_591-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_591.jpg",
       "wikiUrl": "https://trails-game.com/character/tio-plato/"
     },
     {
@@ -7046,7 +7046,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "special-support-section",
       "wpPostId": 3253,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lloyd-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/lloyd.jpg",
       "wikiUrl": "https://trails-game.com/character/lloyd-bannings/"
     },
     {
@@ -7081,7 +7081,7 @@
       "defaultGroupId": "zecht-arms",
       "defaultTitle": "赛克托军武（ZA）梅瑟达姆分公司开发主任",
       "wpPostId": 49045,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/rosalie_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/rosalie_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/%e7%bd%97%e8%8e%8e%e8%8e%89/",
       "aliases": [
         "萝莎莉",
@@ -7121,7 +7121,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "hexen-clan",
       "wpPostId": 10155,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_575-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_575.jpg",
       "wikiUrl": "https://trails-game.com/character/roselia/"
     },
     {
@@ -7137,7 +7137,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-iv",
       "wpPostId": 6539,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Loggins-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Loggins-768x768.png",
       "wikiUrl": "https://trails-game.com/character/loggins/"
     },
     {
@@ -7153,7 +7153,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ii",
       "wpPostId": 6543,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kenneth-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/kenneth.png",
       "wikiUrl": "https://trails-game.com/character/kenneth-lakelord/"
     },
     {
@@ -7167,7 +7167,7 @@
       "bio": "塞姆利亚大陆词条：肯恩·克劳福德。",
       "nationId": "crossbell",
       "defaultGroupId": "crawford-family",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ken-150x150.png"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ken.png"
     },
     {
       "id": "esmeray-archette",
@@ -7185,7 +7185,7 @@
       "defaultGroupId": "basel-institute-of-science",
       "defaultTitle": "巴泽尔理科大学准教授",
       "wpPostId": 37531,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/esmerayarchette_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/esmerayarchette_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/esmeray-archette/",
       "aliases": [
         "艾丝梅蕾准教授",
@@ -7219,7 +7219,7 @@
       "nationId": "liberl",
       "defaultGroupId": "bright-family",
       "wpPostId": 2399,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_606-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_606.jpg",
       "wikiUrl": "https://trails-game.com/character/estelle-bright/"
     },
     {
@@ -7235,7 +7235,7 @@
       "nationId": "liberl",
       "defaultGroupId": "russell-family",
       "wpPostId": 4544,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/erika-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/erika.png",
       "wikiUrl": "https://trails-game.com/character/erika-russell/"
     },
     {
@@ -7251,7 +7251,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-iv",
       "wpPostId": 6521,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/alan-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/alan.png",
       "wikiUrl": "https://trails-game.com/character/alan/"
     },
     {
@@ -7267,7 +7267,7 @@
       "nameEn": "Ines",
       "defaultGroupId": "stahlritter",
       "wpPostId": 10170,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_523-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_523.jpg",
       "wikiUrl": "https://trails-game.com/character/ines/"
     },
     {
@@ -7283,7 +7283,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-i",
       "wpPostId": 7171,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ada-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ada.png",
       "wikiUrl": "https://trails-game.com/character/ada/"
     },
     {
@@ -7314,7 +7314,7 @@
       "defaultGroupId": "bracer",
       "defaultTitle": "卡尔瓦德伊帝斯支部正游击士",
       "wpPostId": 43934,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/alvis_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/alvis_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/alvis/",
       "aliases": [
         "游击士艾尔维斯"
@@ -7347,7 +7347,7 @@
       "defaultGroupId": "ouroboros",
       "defaultTitle": "结社使徒第四柱《破戒》",
       "wpPostId": 38497,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ellroy_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ellroy_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/ellroy-harwood/",
       "aliases": [
         "贺伍德",
@@ -7387,7 +7387,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "saint-astraia",
       "wpPostId": 6139,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_609-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_609.jpg",
       "wikiUrl": "https://trails-game.com/character/alfin-reise-arnor/"
     },
     {
@@ -7403,7 +7403,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "blackworkshop",
       "wpPostId": 10157,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_571-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_571.jpg",
       "wikiUrl": "https://trails-game.com/character/black-alberich/"
     },
     {
@@ -7419,7 +7419,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ii",
       "wpPostId": 6306,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/edel-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/edel.png",
       "wikiUrl": "https://trails-game.com/character/edel/"
     },
     {
@@ -7483,7 +7483,7 @@
       "nationId": "calvard",
       "defaultTitle": "前空军王牌少校《银翼》 · 《赫尔墨斯》速递骑手",
       "wpPostId": 43889,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/hermes_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/hermes_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/emilia/",
       "aliases": [
         "艾梅丝",
@@ -7494,7 +7494,7 @@
         "kai": {
           "displayName": "艾米莉亚·哈林格",
           "title": "《摘星者计划》人类首位载人宇航员 · 突击装甲《王者之剑》机师",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_emilia-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_emilia.png",
           "importance": "core",
           "primaryGroupId": "project-startaker"
         }
@@ -7530,7 +7530,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "bracer-guild-crossbell",
       "wpPostId": 44433,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/aeolia-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/aeolia.png",
       "wikiUrl": "https://trails-game.com/character/aeolia/"
     },
     {
@@ -7546,7 +7546,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-vii",
       "wpPostId": 6235,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_574-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_574.jpg",
       "wikiUrl": "https://trails-game.com/character/emma-millstein/"
     },
     {
@@ -7562,7 +7562,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-vii",
       "wpPostId": 6209,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_577-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_577.jpg",
       "wikiUrl": "https://trails-game.com/character/eliot-craig/"
     },
     {
@@ -7579,7 +7579,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "special-support-section",
       "wpPostId": 3256,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/elie-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/elie.jpg",
       "wikiUrl": "https://trails-game.com/character/ellie-mcdowell/"
     },
     {
@@ -7598,7 +7598,7 @@
       "defaultGroupId": "bracer",
       "defaultTitle": "最年轻A级游击士《剑之少女》",
       "wpPostId": 29455,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/elaine-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/elaine.png",
       "wikiUrl": "https://trails-game.com/character/elaine-auclair/",
       "aliases": [
         "艾蕾因",
@@ -7644,7 +7644,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "crossbell-police-department",
       "wpPostId": 9884,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fran-150x150.png?ver=1",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fran.png?ver=1",
       "wikiUrl": "https://trails-game.com/character/fran-seeker/"
     },
     {
@@ -7674,7 +7674,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "《地下万事屋》所长 · 魔装鬼宿主",
       "wpPostId": 20880,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/van-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/van.png",
       "wikiUrl": "https://trails-game.com/character/van-arkride/",
       "aliases": [
         "范恩",
@@ -7720,7 +7720,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 7135,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Vandyck_Sen-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Vandyck_Sen-768x768.png",
       "wikiUrl": "https://trails-game.com/character/vandyck/"
     },
     {
@@ -7757,7 +7757,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "顶级导力电影女星 · 怪盗《幻夜之猫》",
       "wpPostId": 28188,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/judith-1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/judith-1.png",
       "wikiUrl": "https://trails-game.com/character/judith-ranster/",
       "aliases": [
         "茱迪丝",
@@ -7799,7 +7799,7 @@
       "nationId": "arteria",
       "defaultGroupId": "gralsritter",
       "wpPostId": 9950,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ficon2023_044_ries-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ficon2023_044_ries.png",
       "wikiUrl": "https://trails-game.com/character/ries/"
     },
     {
@@ -7820,7 +7820,7 @@
       "defaultGroupId": "arc-en-ciel",
       "defaultTitle": "传说凶手《银》 · 彩虹舞团之星",
       "wpPostId": 4536,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/01/rixia-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/01/rixia.png",
       "wikiUrl": "https://trails-game.com/character/rixia-mao/",
       "aliases": [
         "银",
@@ -7886,7 +7886,7 @@
       "defaultGroupId": "marduk",
       "defaultTitle": "马尔铎克SC服务专员",
       "wpPostId": 24947,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/risette-1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/risette-1.png",
       "wikiUrl": "https://trails-game.com/character/risette-twinings/",
       "aliases": [
         "莉婕特",
@@ -7940,7 +7940,7 @@
       "nationId": "elsaim",
       "defaultGroupId": "reksel-agency",
       "defaultTitle": "萨尔巴德东方舞娘姐妹之妹",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/shahina_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/shahina_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/sarah-shahina/",
       "aliases": [
         "Shaheena"
@@ -7971,7 +7971,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "bracer",
       "wpPostId": 4637,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_612-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_612.jpg",
       "wikiUrl": "https://trails-game.com/character/sara-valestein/"
     },
     {
@@ -8010,7 +8010,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "ouroboros",
       "wpPostId": 2693,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/莱维-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/莱维.png",
       "wikiUrl": "https://trails-game.com/character/leonhardt/"
     },
     {
@@ -8030,7 +8030,7 @@
       "defaultGroupId": "bracer",
       "defaultTitle": "B级游击士《妖精》",
       "wpPostId": 6129,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_584-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_584.jpg",
       "wikiUrl": "https://trails-game.com/character/fie-claussell/",
       "aliases": [
         "菲",
@@ -8088,7 +8088,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ii",
       "wpPostId": 6308,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Fidelio-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/Fidelio-768x768.png",
       "wikiUrl": "https://trails-game.com/character/federik/"
     },
     {
@@ -8104,7 +8104,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "craig-family",
       "wpPostId": 10116,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fiona-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/fiona.png",
       "wikiUrl": "https://trails-game.com/character/fiona-craig/"
     },
     {
@@ -8123,7 +8123,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "库鲁格少女战士 · 事务所助手",
       "wpPostId": 20890,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/feri-1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/feri-1.png",
       "wikiUrl": "https://trails-game.com/character/feri-al-fayed/",
       "aliases": [
         "菲莉",
@@ -8164,7 +8164,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-i",
       "wpPostId": 6292,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ferris-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/ferris.png",
       "wikiUrl": "https://trails-game.com/character/ferris-florald/"
     },
     {
@@ -8180,7 +8180,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "gralsritter",
       "wpPostId": 6556,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/rosine-150x150.png?ver=1",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/rosine.png?ver=1",
       "wikiUrl": "https://trails-game.com/character/rosine/"
     },
     {
@@ -8199,7 +8199,7 @@
       "defaultGroupId": "vegas-film",
       "defaultTitle": "导力电影新锐鬼才导演",
       "wpPostId": 43947,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/salvatore_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/salvatore_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/gocchi/",
       "aliases": [
         "哥奇导演"
@@ -8249,7 +8249,7 @@
       "nationId": "elsaim",
       "defaultGroupId": "reksel-agency",
       "defaultTitle": "萨尔巴德东方舞娘姐妹之姐",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/sarah_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/sarah_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/sarah-shahina/",
       "aliases": [
         "Saara"
@@ -8279,7 +8279,7 @@
       "nameEn": "Zeit",
       "nationId": "crossbell",
       "wpPostId": 4541,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Zeit-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Zeit.png",
       "wikiUrl": "https://trails-game.com/character/zeit/"
     },
     {
@@ -8301,7 +8301,7 @@
       "defaultGroupId": "aramis-high-school",
       "defaultTitle": "亚拉密斯学生会长",
       "wpPostId": 1355,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne.png",
       "wikiUrl": "https://trails-game.com/character/renne-bright/",
       "aliases": [
         "玲",
@@ -8312,42 +8312,42 @@
         "sora": {
           "displayName": "玲",
           "title": "结社执行者No.XV《歼灭天使》",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_608-150x150.jpg",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_608.jpg",
           "importance": "core",
           "primaryGroupId": "ouroboros"
         },
         "zero_ao": {
           "displayName": "玲",
           "title": "布莱特家新家人 · 导力天才少女",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_608-150x150.jpg",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_608.jpg",
           "importance": "supporting",
           "primaryGroupId": "bright-family"
         },
         "sen": {
           "displayName": "玲·布莱特",
           "title": "杰尼斯王立学院生 · 布莱特家养女",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_608-150x150.jpg",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_608.jpg",
           "importance": "supporting",
           "primaryGroupId": "bright-family"
         },
         "kuro": {
           "displayName": "蕾恩·布莱特",
           "title": "亚拉密斯高等学校学生会长",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne.png",
           "importance": "core",
           "primaryGroupId": "aramis-high-school"
         },
         "kuro2": {
           "displayName": "蕾恩·布莱特",
           "title": "亚拉密斯卸任学生会长 · 学艺祭执行委员长",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne.png",
           "importance": "core",
           "primaryGroupId": "aramis-high-school"
         },
         "kai": {
           "displayName": "蕾恩·布莱特",
           "title": "亚拉密斯前学生会长 · 解析《黑色庭园》与财团网络",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/renne.png",
           "importance": "core",
           "primaryGroupId": "aramis-high-school"
         }
@@ -8378,7 +8378,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-viii",
       "wpPostId": 10227,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/leonora-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/leonora.jpg",
       "wikiUrl": "https://trails-game.com/character/leonora/"
     },
     {
@@ -8394,7 +8394,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "ouroboros",
       "wpPostId": 6145,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_576-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_576.jpg",
       "wikiUrl": "https://trails-game.com/character/vita-clotilde/"
     },
     {
@@ -8410,7 +8410,7 @@
       "defaultGroupId": "almata",
       "defaultTitle": "《阿玛塔》干部（嗜虐毒针使）",
       "wpPostId": 37922,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/viola_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/viola_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/viola/",
       "aliases": [
         "薇欧菈"
@@ -8441,7 +8441,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-iv",
       "wpPostId": 6535,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/vivi-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/vivi.png",
       "wikiUrl": "https://trails-game.com/character/vivi/"
     },
     {
@@ -8468,7 +8468,7 @@
       "defaultGroupId": "ouroboros",
       "defaultTitle": "结社执行者No.VII《幻术师》",
       "wpPostId": 53781,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_simeon-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2025/02/ficon2024_simeon.png",
       "wikiUrl": "https://trails-game.com/character/simeon/",
       "aliases": [
         "幻术师",
@@ -8496,7 +8496,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "special-support-section",
       "wpPostId": 3265,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/noel-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/noel.jpg",
       "wikiUrl": "https://trails-game.com/character/noeru-shiikaa/",
       "arcOverrides": {
         "sen": {
@@ -8517,7 +8517,7 @@
       "nameEn": "Shirley Orlando",
       "defaultGroupId": "ouroboros",
       "wpPostId": 6133,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_599-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_599.jpg",
       "wikiUrl": "https://trails-game.com/character/shirley-orlando/",
       "arcOverrides": {
         "zero_ao": {
@@ -8549,7 +8549,7 @@
       "defaultGroupId": "gralsritter",
       "defaultTitle": "《吼天狮子》巴克霍恩 · 范恩恩师",
       "wpPostId": 28193,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/bergard-1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/05/bergard-1.png",
       "wikiUrl": "https://trails-game.com/character/bergard-zeman/",
       "aliases": [
         "巴克霍恩",
@@ -8611,7 +8611,7 @@
       "defaultGroupId": "spriggan",
       "defaultTitle": "调酒师兼地下情报贩子",
       "wpPostId": 43897,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/bermotti_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/bermotti_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/bermotti/",
       "aliases": [
         "贝尔摩提"
@@ -8642,7 +8642,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-branch-campus",
       "wpPostId": 6526,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/becky-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/becky.png",
       "wikiUrl": "https://trails-game.com/character/becky/"
     },
     {
@@ -8658,7 +8658,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-iii",
       "wpPostId": 6548,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/beryl-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/beryl.png",
       "wikiUrl": "https://trails-game.com/character/beryl/"
     },
     {
@@ -8674,7 +8674,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "hyarms-family",
       "wpPostId": 10128,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/08/fernand_sen3-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/08/fernand_sen3-768x768.png",
       "wikiUrl": "https://trails-game.com/character/fernand-hyarms/"
     },
     {
@@ -8691,7 +8691,7 @@
       "defaultGroupId": "vestiges",
       "defaultTitle": "《残滓》假面煽动者 · 原地下情报屋",
       "wpPostId": 43942,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/giacomo_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/giacomo_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/giacomo/",
       "aliases": [
         "贾可莫·孔特",
@@ -8720,7 +8720,7 @@
       "defaultGroupId": "vegas-film",
       "defaultTitle": "维加斯影业董事长",
       "wpPostId": 43985,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gaspar_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gaspar_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/jasper/",
       "aliases": [
         "贾斯柏董事长"
@@ -8749,7 +8749,7 @@
       "bio": "塞姆利亚大陆词条：赛克托。",
       "nameEn": "Zector",
       "nationId": "erebonia",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_617-150x150.jpg"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_617.jpg"
     },
     {
       "id": "zechs-vander",
@@ -8764,7 +8764,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "3rd-armored-division",
       "wpPostId": 10134,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/独眼-1-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/独眼-1.png",
       "wikiUrl": "https://trails-game.com/character/zechs-vander/"
     },
     {
@@ -8793,7 +8793,7 @@
       "nationId": "crossbell",
       "defaultGroupId": "crossbell-police-department",
       "wpPostId": 9878,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Sergei-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Sergei.png",
       "wikiUrl": "https://trails-game.com/character/sergei-lou/",
       "arcOverrides": {
         "sen": {
@@ -8814,7 +8814,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "ouroboros",
       "wpPostId": 7169,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_600-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_600.jpg",
       "wikiUrl": "https://trails-game.com/character/cedric-reise-arnor/"
     },
     {
@@ -8829,7 +8829,7 @@
       "nameEn": "Cecile Neues",
       "nationId": "crossbell",
       "wpPostId": 9960,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/cecile-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/cecile.png",
       "wikiUrl": "https://trails-game.com/character/cecile-neues/"
     },
     {
@@ -8857,7 +8857,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "zephyr",
       "wpPostId": 10147,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_585-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_585.jpg",
       "wikiUrl": "https://trails-game.com/character/rutger-claussell/"
     },
     {
@@ -8888,7 +8888,7 @@
       "defaultGroupId": "capital-police",
       "defaultTitle": "首都警察搜查一课精英警部",
       "wpPostId": 43913,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/daswani_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/daswani_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/daswani/",
       "aliases": [
         "达斯瓦尼警部"
@@ -8922,7 +8922,7 @@
       "defaultGroupId": "gralsritter",
       "defaultTitle": "星杯骑士团第十一位《苍冰》",
       "wpPostId": 39798,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/rion-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2022/05/rion.png",
       "wikiUrl": "https://trails-game.com/character/rion-balthazar/",
       "aliases": [
         "里翁"
@@ -8969,7 +8969,7 @@
       "defaultGroupId": "bracer",
       "defaultTitle": "准S级／A级游击士《不动》",
       "wpPostId": 2457,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/zin-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/zin.png",
       "wikiUrl": "https://trails-game.com/character/zin-vathek/",
       "aliases": [
         "金·瓦赛克",
@@ -9028,7 +9028,7 @@
       "defaultGroupId": "aisenshield",
       "defaultTitle": "《铁盾》女性猎兵队长（菲莉义姐）",
       "wpPostId": 39848,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/aida_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/aida_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/aida/",
       "aliases": [
         "猎兵阿伊妲"
@@ -9062,7 +9062,7 @@
       "defaultGroupId": "papal-guard",
       "defaultTitle": "法典国僧兵厅副僧兵长",
       "wpPostId": 43928,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ashrad_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/ashrad_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/ashrad/",
       "aliases": [
         "亚修拉德"
@@ -9094,7 +9094,7 @@
       "nationId": "liberl",
       "defaultGroupId": "bracer",
       "wpPostId": 2450,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_513-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_513.jpg",
       "wikiUrl": "https://trails-game.com/character/agate-crosner/",
       "arcOverrides": {
         "sen": {
@@ -9114,7 +9114,7 @@
       "nameEn": "Ernest",
       "nationId": "crossbell",
       "wpPostId": 9900,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Earnest-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/03/Earnest.png",
       "wikiUrl": "https://trails-game.com/character/ernest/"
     },
     {
@@ -9130,7 +9130,7 @@
       "nationId": "liberl",
       "defaultGroupId": "russell-family",
       "wpPostId": 2697,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/拉塞尔-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/拉塞尔.png",
       "wikiUrl": "https://trails-game.com/character/dr-russell/",
       "aliases": [
         "A·拉赛尔"
@@ -9149,7 +9149,7 @@
       "nationId": "arteria",
       "defaultGroupId": "gralsritter",
       "wpPostId": 9948,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/05/abbas_ao-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/05/abbas_ao-768x768.png",
       "wikiUrl": "https://trails-game.com/character/abbas/"
     },
     {
@@ -9166,7 +9166,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "ouroboros",
       "wpPostId": 4583,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_594-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_594.jpg",
       "wikiUrl": "https://trails-game.com/character/arianrhod/"
     },
     {
@@ -9182,7 +9182,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-iii",
       "wpPostId": 6531,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/hugo-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/hugo.png",
       "wikiUrl": "https://trails-game.com/character/hugo-kleist/"
     },
     {
@@ -9198,7 +9198,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "reinford-family",
       "wpPostId": 6136,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_539-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/12/icon_539.jpg",
       "wikiUrl": "https://trails-game.com/character/sharon-kluger/"
     },
     {
@@ -9214,7 +9214,7 @@
       "nameEn": "Scherazard Harvey",
       "nationId": "liberl",
       "wpPostId": 2437,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_620-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_620.jpg",
       "wikiUrl": "https://trails-game.com/character/scherazard-harvey/",
       "arcOverrides": {
         "sen": {
@@ -9238,7 +9238,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-v",
       "wpPostId": 6554,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/rex-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/rex.png",
       "wikiUrl": "https://trails-game.com/character/rex/"
     },
     {
@@ -9255,7 +9255,7 @@
       "nameEn": "Lechter Arundel",
       "nationId": "erebonia",
       "wpPostId": 6155,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_605-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_605.jpg",
       "wikiUrl": "https://trails-game.com/character/lechter-arundel/",
       "arcOverrides": {
         "sora": {
@@ -9294,7 +9294,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "zephyr",
       "wpPostId": 10151,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_587-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_587.jpg",
       "wikiUrl": "https://trails-game.com/character/leonidas/"
     },
     {
@@ -9315,7 +9315,7 @@
       "nationId": "calvard",
       "defaultTitle": "CID统合分析室室长",
       "wpPostId": 9920,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/kilika-rouran/",
       "aliases": [
         "雾香",
@@ -9325,40 +9325,40 @@
         "sora": {
           "displayName": "雾香·楼兰",
           "title": "游击士协会 · 利贝尔蔡斯支部接待员",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/雾香-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/雾香.png",
           "importance": "supporting",
           "primaryGroupId": "bracer"
         },
         "zero_ao": {
           "displayName": "雾香·楼兰",
           "title": "卡尔瓦德情报机关《洛克史密斯机关》室长",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/雾香-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/雾香.png",
           "importance": "supporting"
         },
         "sen": {
           "displayName": "雾香·楼兰",
           "title": "卡尔瓦德情报机关《洛克史密斯机关》室长",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/雾香-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/雾香.png",
           "importance": "supporting",
           "primaryGroupId": "taito-style"
         },
         "kuro": {
           "displayName": "雾香·楼兰",
           "title": "卡尔瓦德中央情报省 (CID) 统合分析室室长",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar.png",
           "importance": "supporting",
           "primaryGroupId": "cid"
         },
         "kuro2": {
           "displayName": "雾香·楼兰",
           "title": "CID统合分析室室长 · 委托调查《童话庭园》",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar.png",
           "importance": "supporting",
           "primaryGroupId": "cid"
         },
         "kai": {
           "title": "CID统合分析室室长 · 统筹《摘星者计划》情报防卫",
-          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar-150x150.png",
+          "avatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/kirika_kuro_avatar.png",
           "importance": "supporting",
           "primaryGroupId": "cid"
         }
@@ -9389,7 +9389,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-ix",
       "wpPostId": 10233,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_561-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/icon_561.jpg",
       "wikiUrl": "https://trails-game.com/character/louise/"
     },
     {
@@ -9407,7 +9407,7 @@
       "defaultGroupId": "ouroboros",
       "defaultTitle": "结社执行者No.III《黄金蝶》",
       "wpPostId": 32363,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/lucrezia-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/lucrezia.png",
       "wikiUrl": "https://trails-game.com/character/lucrezia-isselee/",
       "aliases": [
         "露克蕾琪亚",
@@ -9446,7 +9446,7 @@
       "nameEn": "Lucy Seiland",
       "nationId": "remiferia",
       "wpPostId": 44457,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/lucy-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/lucy.png",
       "wikiUrl": "https://trails-game.com/character/lucy-seiland/"
     },
     {
@@ -9462,7 +9462,7 @@
       "nationId": "liberl",
       "defaultGroupId": "ouroboros",
       "wpPostId": 20538,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/露西奥拉-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/04/露西奥拉.png",
       "wikiUrl": "https://trails-game.com/character/luciola/"
     },
     {
@@ -9476,7 +9476,7 @@
       "bio": "塞姆利亚大陆词条：露西亚夫人。",
       "nationId": "erebonia",
       "defaultGroupId": "schwarzer_family",
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/lucia-150x150.png"
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/lucia.png"
     },
     {
       "id": "shizuna",
@@ -9494,7 +9494,7 @@
       "defaultGroupId": "ikaruga",
       "defaultTitle": "斑鸠副长 · 《白银剑圣》",
       "wpPostId": 32347,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/shizuna-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/shizuna.png",
       "wikiUrl": "https://trails-game.com/character/shizuna/",
       "aliases": [
         "静奈·蕾姆·御折木",
@@ -9555,7 +9555,7 @@
       "defaultGroupId": "verne",
       "defaultTitle": "乌尔努Z1厂队王牌赛车手（波蕾特旧恋人）",
       "wpPostId": 39825,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/maxim_kuro_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/maxim_kuro_avatar.png",
       "wikiUrl": "https://trails-game.com/character/maxim/",
       "aliases": [
         "马克希姆"
@@ -9585,7 +9585,7 @@
       "nameEn": "Mcburn",
       "defaultGroupId": "ouroboros",
       "wpPostId": 10165,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_598-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_598.jpg",
       "wikiUrl": "https://trails-game.com/character/mcburn/"
     },
     {
@@ -9601,7 +9601,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 7157,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/makarov-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/06/makarov.png",
       "wikiUrl": "https://trails-game.com/character/makarov/"
     },
     {
@@ -9617,7 +9617,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors-class-vii",
       "wpPostId": 6230,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_578-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/08/icon_578.jpg",
       "wikiUrl": "https://trails-game.com/character/machias-regnitz/"
     },
     {
@@ -9635,7 +9635,7 @@
       "defaultGroupId": "heiyue",
       "defaultTitle": "《月华最强》武术家 · 黑月《李家》首席拳士",
       "wpPostId": 47243,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gouran_kuro2_avatar-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2023/04/gouran_kuro2_avatar.png",
       "wikiUrl": "https://trails-game.com/character/gouran/",
       "aliases": [
         "斐·李",
@@ -9688,7 +9688,7 @@
       "nationId": "erebonia",
       "defaultGroupId": "thors",
       "wpPostId": 2383,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/rean-150x150.jpg",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2020/07/rean.jpg",
       "wikiUrl": "https://trails-game.com/character/rean/",
       "arcOverrides": {
         "kai": {
@@ -9722,7 +9722,7 @@
       "defaultGroupId": "ikaruga",
       "defaultTitle": "《斑鸠》覆面忍者副长",
       "wpPostId": 38506,
-      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/kurogane-150x150.png",
+      "defaultAvatarUrl": "https://cdn.trails-game.com/wp-content/uploads/2021/08/kurogane.png",
       "wikiUrl": "https://trails-game.com/character/kurogane/",
       "aliases": [
         "Kurogane"

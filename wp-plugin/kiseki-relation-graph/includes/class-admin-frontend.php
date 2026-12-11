@@ -213,8 +213,15 @@ class Kiseki_Relation_Admin_Frontend {
 		);
 
 		// Read manifest via wp_options / object cache without filesystem stat calls on cached/anonymous renders;
-		// get_manifest() falls back to ensure_initialized() only when uninitialized.
-		$manifest = $this->store->get_manifest();
+		// degrade gracefully to bundled seed URL if uploads initialization throws on a read-only filesystem.
+		try {
+			$manifest = $this->store->get_manifest();
+		} catch ( Throwable $e ) {
+			error_log( '[kiseki-relation-graph] render_shortcode get_manifest fallback: ' . $e->getMessage() );
+			$manifest = array(
+				'fileUrl' => $this->store->format_public_url( KISEKI_RELATION_PLUGIN_URL . 'seed/zemuria.seed.json' ),
+			);
+		}
 		$this->enqueue_viewer_assets();
 
 		$raw_full_url   = (string) $atts['full_url'];

@@ -16,6 +16,7 @@ import {
 import { findShortestPath, resolveGraph } from './engine/resolveGraph';
 import { Graph3DView } from './components/Graph3DView';
 import { Graph2DView } from './components/Graph2DView';
+import { GraphErrorBoundary, isWebGLAvailable } from './components/GraphErrorBoundary';
 import { TopArcBar } from './components/TopArcBar';
 import { LeftControlDock } from './components/LeftControlDock';
 import { InspectorDrawer } from './components/InspectorDrawer';
@@ -37,6 +38,12 @@ function isValidTier(val: string | null | undefined): val is ImportanceTier {
 
 function isValidViewMode(val: string | null | undefined): val is '3d' | '2d' {
   return val === '3d' || val === '2d';
+}
+
+function isValidGraphDataset(val: unknown): val is GraphDataset {
+  if (!val || typeof val !== 'object') return false;
+  const rec = val as Record<string, unknown>;
+  return Array.isArray(rec.arcs) && Array.isArray(rec.entities) && Array.isArray(rec.relations);
 }
 
 function expandTierForEntity(
@@ -274,6 +281,7 @@ export const App: React.FC<AppProps> = ({ config }) => {
   );
   const [loading, setLoading] = useState<boolean>(() => !config?.initialData);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState<number>(0);
 
   const [selectedArcs, setSelectedArcs] = useState<string[]>(
     () => initialHydrated?.selectedArcs ?? ['kuro']
@@ -287,9 +295,17 @@ export const App: React.FC<AppProps> = ({ config }) => {
   );
   const [viewMode, setViewMode] = useState<'3d' | '2d'>(() => {
     const uView = urlParams.get('kr_view');
-    if (isValidViewMode(uView)) return uView;
-    if (isValidViewMode(config?.defaultView)) return config.defaultView;
-    return mode === 'mini' ? '2d' : '3d';
+    const preferred: '3d' | '2d' = isValidViewMode(uView)
+      ? uView
+      : isValidViewMode(config?.defaultView)
+        ? config.defaultView
+        : mode === 'mini'
+          ? '2d'
+          : '3d';
+    if (preferred === '3d' && !isWebGLAvailable()) {
+      return '2d';
+    }
+    return preferred;
   });
   const [egoFocusMode, setEgoFocusMode] = useState(mode === 'mini');
   const [alwaysShowLabels, setAlwaysShowLabels] = useState(mode === 'mini');
@@ -337,20 +353,6 @@ export const App: React.FC<AppProps> = ({ config }) => {
     };
   }, [isWebFullscreen]);
 
-  useEffect(() => {
-    if (!isWebFullscreen || typeof window === 'undefined') return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !quickEditOpen) {
-        e.preventDefault();
-        setIsWebFullscreen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isWebFullscreen, quickEditOpen]);
-
   const applyDataset = useCallback(
     (data: GraphDataset) => {
       const nextArcsList = data.arcs ?? [];
@@ -369,21 +371,44 @@ export const App: React.FC<AppProps> = ({ config }) => {
     [mode, urlParams, config]
   );
 
-  // Load static JSON dataset when dataUrl is provided (or fallback to ./data/zemuria.latest.json, then lazy demoSeed)
+  // Load static JSON dataset when dataUrl is provided (with automatic zemuria.latest.json fallback on stale vN 404)
   useEffect(() => {
     if (config?.initialData) {
+      if (!isValidGraphDataset(config.initialData)) {
+        setLoadError('初始图谱数据格式无效');
+      }
       setLoading(false);
       return;
     }
     const targetUrl = config?.dataUrl || './data/zemuria.latest.json';
     let cancelled = false;
     setLoading(true);
+    setLoadError(null);
 
-    fetch(targetUrl)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<GraphDataset>;
-      })
+    const fetchJsonWithLatestFallback = async (url: string): Promise<GraphDataset> => {
+      const res = await fetch(url);
+      if (!res.ok) {
+        if (res.status === 404 && /\/zemuria\.v\d+\.json(\?.*)?$/.test(url)) {
+          const fallbackUrl = url.replace(/\/zemuria\.v\d+\.json/, '/zemuria.latest.json');
+          const retry = await fetch(fallbackUrl);
+          if (retry.ok) {
+            const retryData: unknown = await retry.json();
+            if (!isValidGraphDataset(retryData)) {
+              throw new Error('图谱 JSON 结构不完整');
+            }
+            return retryData;
+          }
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const parsed: unknown = await res.json();
+      if (!isValidGraphDataset(parsed)) {
+        throw new Error('图谱 JSON 结构不完整');
+      }
+      return parsed;
+    };
+
+    fetchJsonWithLatestFallback(targetUrl)
       .then((data) => {
         if (cancelled) return;
         applyDataset(data);
@@ -392,8 +417,13 @@ export const App: React.FC<AppProps> = ({ config }) => {
       })
       .catch((err) => {
         if (cancelled) return;
-        // Lazy-load demoSeed ONLY when standalone (!config?.dataUrl && !config?.initialData)
-        if (!config?.dataUrl && !config?.initialData) {
+        // Lazy-load demoSeed ONLY in standalone builds (!__KR_EMBED_DEMO_SEED__ strips it from WP viewer.js)
+        if (
+          typeof __KR_EMBED_DEMO_SEED__ !== 'undefined' &&
+          __KR_EMBED_DEMO_SEED__ &&
+          !config?.dataUrl &&
+          !config?.initialData
+        ) {
           import('./data/demoSeed')
             .then((mod) => {
               if (cancelled) return;
@@ -422,7 +452,7 @@ export const App: React.FC<AppProps> = ({ config }) => {
     return () => {
       cancelled = true;
     };
-  }, [config?.dataUrl, config?.initialData, applyDataset]);
+  }, [config?.dataUrl, config?.initialData, applyDataset, reloadTick]);
 
   // Sync deep-link URL query parameters in full mode once dataset is loaded
   useEffect(() => {
@@ -488,6 +518,22 @@ export const App: React.FC<AppProps> = ({ config }) => {
     miniCenterId,
   ]);
 
+  const miniCenterEntity = useMemo(
+    () => (miniCenterId ? (entities.find((e) => e.id === miniCenterId) ?? null) : null),
+    [miniCenterId, entities]
+  );
+
+  const activeSelectedLink = useMemo(
+    () => (selectedLink ? (resolved.links.find((l) => l.id === selectedLink.id) ?? null) : null),
+    [selectedLink, resolved.links]
+  );
+
+  useEffect(() => {
+    if (selectedLink && !activeSelectedLink) {
+      setSelectedLink(null);
+    }
+  }, [selectedLink, activeSelectedLink]);
+
   const shortestPath = useMemo(() => {
     if (!pathRange) return null;
     return findShortestPath(resolved, pathRange.startId, pathRange.endId);
@@ -506,10 +552,10 @@ export const App: React.FC<AppProps> = ({ config }) => {
       return { highlightedNodeIds: nSet, highlightedLinkIds: lSet };
     }
 
-    if (selectedLink && !hoveredNodeId) {
-      nSet.add(selectedLink.sourceId);
-      nSet.add(selectedLink.targetId);
-      lSet.add(selectedLink.id);
+    if (activeSelectedLink && !hoveredNodeId) {
+      nSet.add(activeSelectedLink.sourceId);
+      nSet.add(activeSelectedLink.targetId);
+      lSet.add(activeSelectedLink.id);
       return { highlightedNodeIds: nSet, highlightedLinkIds: lSet };
     }
 
@@ -529,11 +575,55 @@ export const App: React.FC<AppProps> = ({ config }) => {
     }
 
     return { highlightedNodeIds: nSet, highlightedLinkIds: lSet };
-  }, [shortestPath, hoveredNodeId, effectiveSelectedNodeId, selectedLink, resolved]);
+  }, [shortestPath, hoveredNodeId, effectiveSelectedNodeId, activeSelectedLink, resolved]);
 
   const activeSelectedNode = effectiveSelectedNodeId
     ? (resolved.nodeMap.get(effectiveSelectedNodeId) ?? null)
     : null;
+
+  // Layered Escape stack: modal -> path highlight -> inspector selection -> web fullscreen
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (quickEditOpen) {
+        e.preventDefault();
+        setQuickEditOpen(false);
+        return;
+      }
+      const activeEl = document.activeElement;
+      const tag = activeEl?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
+        return;
+      }
+      const allShells = document.querySelectorAll('.xipha-app-shell');
+      if (allShells.length > 1 && shellRef.current && !isWebFullscreen) {
+        const focusInside = activeEl ? shellRef.current.contains(activeEl) : false;
+        const hovered = shellRef.current.matches(':hover');
+        if (!focusInside && !hovered) return;
+      }
+      if (pathRange) {
+        e.preventDefault();
+        setPathRange(null);
+        return;
+      }
+      if (mode === 'full' && (activeSelectedLink || selectedNodeId)) {
+        e.preventDefault();
+        setSelectedLink(null);
+        setSelectedNodeId(null);
+        setEgoFocusMode(false);
+        return;
+      }
+      if (isWebFullscreen) {
+        e.preventDefault();
+        setIsWebFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [quickEditOpen, pathRange, mode, activeSelectedLink, selectedNodeId, isWebFullscreen]);
 
   const handleSelectSingleArc = (arcId: string) => {
     setSelectedArcs([arcId]);
@@ -617,10 +707,11 @@ export const App: React.FC<AppProps> = ({ config }) => {
       if (!enabledEntityTypes.has(ent.entityType)) {
         setEnabledEntityTypes((prev) => new Set([...prev, ent.entityType]));
       }
-      if (ent.defaultGroupId && collapsedGroupIds.has(ent.defaultGroupId)) {
+      if (collapsedGroupIds.has(ent.id) || (ent.defaultGroupId && collapsedGroupIds.has(ent.defaultGroupId))) {
         setCollapsedGroupIds((prev) => {
           const next = new Set(prev);
-          next.delete(ent.defaultGroupId!);
+          next.delete(ent.id);
+          if (ent.defaultGroupId) next.delete(ent.defaultGroupId);
           return next;
         });
       }
@@ -652,6 +743,11 @@ export const App: React.FC<AppProps> = ({ config }) => {
     setSelectedNodeId(newRel.source);
   };
 
+  const enableDemoSandbox = config?.enableDemoSandbox ?? !config?.dataUrl;
+  const canEdit = Boolean(isSafeNavUrl(config?.adminStudioUrl) || enableDemoSandbox);
+  const isFilteredEmpty =
+    !loading && !loadError && !isMiniEmpty && resolved.nodes.length === 0;
+
   const shellStyle: React.CSSProperties =
     !isWebFullscreen && config?.height
       ? { height: config.height, borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.22)' }
@@ -676,7 +772,7 @@ export const App: React.FC<AppProps> = ({ config }) => {
         linkCount={resolved.links.length}
         adminStudioUrl={config?.adminStudioUrl}
         fullGraphPageUrl={config?.fullGraphPageUrl}
-        enableDemoSandbox={config?.enableDemoSandbox ?? !config?.dataUrl}
+        enableDemoSandbox={enableDemoSandbox}
         onSelectSingleArc={handleSelectSingleArc}
         onToggleArcMulti={handleToggleArcMulti}
         onSelectAllArcs={handleSelectAllArcs}
@@ -698,69 +794,120 @@ export const App: React.FC<AppProps> = ({ config }) => {
           <div className="kr-loading-overlay">正在载入塞姆利亚导力关系图谱数据…</div>
         )}
         {loadError && !loading && (
-          <div className="kr-loading-overlay error">数据加载失败：{loadError}</div>
+          <div className="kr-loading-overlay error" role="alert">
+            <div>
+              <div>数据加载失败：{loadError}</div>
+              <div style={{ marginTop: '12px' }}>
+                <button
+                  type="button"
+                  className="hud-btn accent-btn"
+                  onClick={() => setReloadTick((n) => n + 1)}
+                >
+                  重试加载
+                </button>
+              </div>
+            </div>
+          </div>
         )}
         {isMiniEmpty && (
           <div className="kr-loading-overlay kr-empty-state">
             本词条暂未收录导力关系图谱数据
           </div>
         )}
+        {isFilteredEmpty && (
+          <div className="kr-loading-overlay kr-empty-state">
+            {mode === 'mini' && miniCenterEntity ? (
+              <div>
+                <div>「{miniCenterEntity.canonicalName}」未在当前所选作品层登场</div>
+                {miniCenterEntity.arcs.length > 0 && (
+                  <div style={{ marginTop: '12px' }}>
+                    <button
+                      type="button"
+                      className="hud-btn accent-btn"
+                      onClick={() =>
+                        handleSelectSingleArc(
+                          miniCenterEntity.arcs[miniCenterEntity.arcs.length - 1]
+                        )
+                      }
+                    >
+                      切换至登场作品层
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              '当前筛选条件下暂无匹配节点'
+            )}
+          </div>
+        )}
 
-        {!loading && !loadError && !isMiniEmpty && (
+        {!loading && !loadError && !isMiniEmpty && !isFilteredEmpty && (
           viewMode === '3d' ? (
-            <Graph3DView
-              nodes={resolved.nodes}
-              links={resolved.links}
-              selectedNodeId={activeSelectedNode?.id ?? null}
-              hoveredNodeId={hoveredNodeId}
-              highlightedNodeIds={highlightedNodeIds}
-              highlightedLinkIds={highlightedLinkIds}
-              alwaysShowLabels={alwaysShowLabels}
-              onSelectNode={(id) => {
-                setPathRange(null);
-                setSelectedLink(null);
-                setSelectedNodeId(mode === 'mini' ? (id ?? miniCenterId) : id);
+            <GraphErrorBoundary
+              viewKey="3d"
+              onFallbackTo2D={() => {
+                setViewMode('2d');
               }}
-              onHoverNode={setHoveredNodeId}
-              onSelectLink={(link) => {
-                setPathRange(null);
-                if (mode !== 'mini') {
-                  setSelectedNodeId(null);
-                }
-                setSelectedLink(link);
-              }}
-            />
+            >
+              <Graph3DView
+                nodes={resolved.nodes}
+                links={resolved.links}
+                selectedNodeId={activeSelectedNode?.id ?? null}
+                hoveredNodeId={hoveredNodeId}
+                highlightedNodeIds={highlightedNodeIds}
+                highlightedLinkIds={highlightedLinkIds}
+                alwaysShowLabels={alwaysShowLabels}
+                onSelectNode={(id) => {
+                  setPathRange(null);
+                  setSelectedLink(null);
+                  setSelectedNodeId(mode === 'mini' ? (id ?? miniCenterId) : id);
+                }}
+                onHoverNode={setHoveredNodeId}
+                onSelectLink={(link) => {
+                  setPathRange(null);
+                  if (mode !== 'mini') {
+                    setSelectedNodeId(null);
+                  }
+                  setSelectedLink(link);
+                }}
+              />
+            </GraphErrorBoundary>
           ) : (
-            <Graph2DView
-              nodes={resolved.nodes}
-              links={resolved.links}
-              selectedNodeId={activeSelectedNode?.id ?? null}
-              hoveredNodeId={hoveredNodeId}
-              highlightedNodeIds={highlightedNodeIds}
-              highlightedLinkIds={highlightedLinkIds}
-              egoFocusMode={egoFocusMode}
-              alwaysShowLabels={alwaysShowLabels}
-              collapsedGroupIds={collapsedGroupIds}
-              onSelectNode={(id) => {
-                setPathRange(null);
-                setSelectedLink(null);
-                if (mode === 'mini') {
-                  setSelectedNodeId(id ?? miniCenterId);
-                } else {
-                  setSelectedNodeId(id);
-                  if (!id) setEgoFocusMode(false);
-                }
-              }}
-              onHoverNode={setHoveredNodeId}
-              onSelectLink={(link) => {
-                setPathRange(null);
-                if (mode !== 'mini') {
-                  setSelectedNodeId(null);
-                }
-                setSelectedLink(link);
-              }}
-              onToggleCollapseGroup={handleToggleCollapseGroup}
-            />
+            <GraphErrorBoundary
+              viewKey="2d"
+              onRetry={() => setReloadTick((n) => n + 1)}
+            >
+              <Graph2DView
+                nodes={resolved.nodes}
+                links={resolved.links}
+                selectedNodeId={activeSelectedNode?.id ?? null}
+                hoveredNodeId={hoveredNodeId}
+                highlightedNodeIds={highlightedNodeIds}
+                highlightedLinkIds={highlightedLinkIds}
+                egoFocusMode={egoFocusMode}
+                alwaysShowLabels={alwaysShowLabels}
+                collapsedGroupIds={collapsedGroupIds}
+                onSelectNode={(id) => {
+                  setPathRange(null);
+                  setSelectedLink(null);
+                  if (mode === 'mini') {
+                    setSelectedNodeId(id ?? miniCenterId);
+                  } else {
+                    setSelectedNodeId(id);
+                    if (!id) setEgoFocusMode(false);
+                  }
+                }}
+                onHoverNode={setHoveredNodeId}
+                onSelectLink={(link) => {
+                  setPathRange(null);
+                  if (mode !== 'mini') {
+                    setSelectedNodeId(null);
+                  }
+                  setSelectedLink(link);
+                }}
+                onToggleCollapseGroup={handleToggleCollapseGroup}
+              />
+            </GraphErrorBoundary>
           )
         )}
 
@@ -787,19 +934,19 @@ export const App: React.FC<AppProps> = ({ config }) => {
           <InspectorDrawer
             arcs={arcs}
             selectedNode={activeSelectedNode}
-            selectedLink={selectedLink}
+            selectedLink={activeSelectedLink}
             activeLinks={resolved.links}
             nodeMap={resolved.nodeMap}
             allEntities={entities}
             allRelations={relations}
+            canEdit={canEdit}
             onClose={() => {
               setSelectedNodeId(null);
               setSelectedLink(null);
               setEgoFocusMode(false);
             }}
             onSelectNode={(id) => {
-              setSelectedLink(null);
-              setSelectedNodeId(id);
+              handleSelectAndFocusNode(id);
             }}
             onSwitchArc={(arcId) => {
               setSelectedArcs([arcId]);
@@ -808,7 +955,7 @@ export const App: React.FC<AppProps> = ({ config }) => {
               if (isSafeNavUrl(config?.adminStudioUrl)) {
                 const sep = config.adminStudioUrl.includes('?') ? '&' : '?';
                 window.location.href = `${config.adminStudioUrl}${sep}evolve=${encodeURIComponent(relId)}`;
-              } else {
+              } else if (enableDemoSandbox) {
                 setEvolveRelationId(relId);
                 setQuickEditOpen(true);
               }
@@ -824,16 +971,18 @@ export const App: React.FC<AppProps> = ({ config }) => {
         )}
       </main>
 
-      <QuickEditModal
-        isOpen={quickEditOpen}
-        initialEvolveRelationId={evolveRelationId}
-        arcs={arcs}
-        entities={entities}
-        relations={relations}
-        defaultArcs={selectedArcs}
-        onClose={() => setQuickEditOpen(false)}
-        onAddRelation={handleAddOrEvolveRelation}
-      />
+      {canEdit && (
+        <QuickEditModal
+          isOpen={quickEditOpen}
+          initialEvolveRelationId={evolveRelationId}
+          arcs={arcs}
+          entities={entities}
+          relations={relations}
+          defaultArcs={selectedArcs}
+          onClose={() => setQuickEditOpen(false)}
+          onAddRelation={handleAddOrEvolveRelation}
+        />
+      )}
     </div>
   );
 };

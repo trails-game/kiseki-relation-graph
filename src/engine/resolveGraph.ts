@@ -73,8 +73,7 @@ export function resolveGraph(
     let title = entity.defaultTitle;
     let avatarUrl = entity.defaultAvatarUrl;
     let primaryGroupId = entity.defaultGroupId;
-    let importance: ImportanceTier =
-      entity.importance ?? (entity.entityType === 'character' ? 'core' : 'core');
+    let importance: ImportanceTier = entity.importance ?? 'core';
     let bio = entity.bio;
 
     if (entity.arcOverrides) {
@@ -239,17 +238,31 @@ export function resolveGraph(
   }
 
   // Optional mini-mode subgraph scoping (center + 1-hop neighbors + interconnections)
-  if (filters.egoSubgraphCenterId && nodeMap.has(filters.egoSubgraphCenterId)) {
+  if (filters.egoSubgraphCenterId) {
+    if (!nodeMap.has(filters.egoSubgraphCenterId)) {
+      return {
+        nodes: [],
+        links: [],
+        nodeMap: new Map(),
+      };
+    }
     const centerId = filters.egoSubgraphCenterId;
     const egoIds = new Set<string>([centerId]);
     for (const link of resolvedLinks) {
       if (link.sourceId === centerId) egoIds.add(link.targetId);
       if (link.targetId === centerId) egoIds.add(link.sourceId);
     }
-    const subNodes = preliminaryNodes.filter((n) => egoIds.has(n.id));
     const subLinks = resolvedLinks.filter(
       (l) => egoIds.has(l.sourceId) && egoIds.has(l.targetId)
     );
+    const subDegree = new Map<string, number>();
+    for (const l of subLinks) {
+      subDegree.set(l.sourceId, (subDegree.get(l.sourceId) ?? 0) + 1);
+      subDegree.set(l.targetId, (subDegree.get(l.targetId) ?? 0) + 1);
+    }
+    const subNodes = preliminaryNodes
+      .filter((n) => egoIds.has(n.id))
+      .map((n) => ({ ...n, degree: subDegree.get(n.id) ?? 0 }));
     return {
       nodes: subNodes,
       links: subLinks,
